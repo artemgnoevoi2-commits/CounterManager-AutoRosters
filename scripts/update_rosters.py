@@ -164,9 +164,9 @@ def main() -> int:
             # CounterManager supports 4-player teams: the user must sign
             # the fifth player before starting a match. Keep the real roster size.
             nicknames = [p["nick"].casefold() for p in players]
-            if len(players) not in (4, 5) or len(set(nicknames)) != len(players):
+            if len(players) > 5 or len(set(nicknames)) != len(players):
                 skipped.append(
-                    f"{game_id}: ожидалось 4 или 5 активных игроков, получено {len(players)}"
+                    f"{game_id}: больше 5 активных игроков или дубли никнеймов (получено {len(players)})"
                 )
                 continue
 
