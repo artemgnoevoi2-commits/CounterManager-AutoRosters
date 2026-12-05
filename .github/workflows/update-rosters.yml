@@ -37,21 +37,21 @@ jobs:
           fi
 
       - name: Check out repository
-        if: github.event_name == 'workflow_dispatch' || steps.schedule-check.outputs.run_update == 'true'
+        if: github.event_name != 'schedule' || steps.schedule-check.outputs.run_update == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Python
-        if: github.event_name == 'workflow_dispatch' || steps.schedule-check.outputs.run_update == 'true'
+        if: github.event_name != 'schedule' || steps.schedule-check.outputs.run_update == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Update rosters
-        if: github.event_name == 'workflow_dispatch' || steps.schedule-check.outputs.run_update == 'true'
+        if: github.event_name != 'schedule' || steps.schedule-check.outputs.run_update == 'true'
         run: python scripts/update_rosters.py
 
       - name: Commit updated roster data
-        if: github.event_name == 'workflow_dispatch' || steps.schedule-check.outputs.run_update == 'true'
+        if: github.event_name != 'schedule' || steps.schedule-check.outputs.run_update == 'true'
         run: |
           if git diff --quiet -- rosters.json; then
             echo "No roster changes to commit."
