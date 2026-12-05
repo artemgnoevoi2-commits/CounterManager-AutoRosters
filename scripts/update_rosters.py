@@ -132,6 +132,17 @@ def main() -> int:
                 continue
 
             roster = team.get("roster")
+            # With expand=full, Cito may place subresources under "included".
+            if not isinstance(roster, list):
+                included = team.get("included")
+                if isinstance(included, dict):
+                    roster = included.get("roster")
+                elif isinstance(included, list):
+                    roster = next(
+                        (part.get("roster") for part in included
+                         if isinstance(part, dict) and isinstance(part.get("roster"), list)),
+                        None,
+                    )
             if not isinstance(roster, list):
                 skipped.append(f"{game_id}: API не вернул состав")
                 continue
