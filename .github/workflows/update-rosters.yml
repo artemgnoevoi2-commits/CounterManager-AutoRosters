@@ -2,6 +2,12 @@ name: Update CS2 rosters
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update_rosters.py"
+      - "team_ids.json"
+      - "team_map.json"
+      - ".github/workflows/update-rosters.yml"
   schedule:
     # 00:00 in Tallinn during summer time (UTC+3)
     - cron: "0 21 * * *"
