@@ -7025,7 +7025,7 @@ setInterval(cmRefreshProfessionalRosters, CM_ROSTER_POLL_MS);
         html += '<div style="margin:10px 16px;padding:14px;border:1px solid #2c323f;border-radius:12px;background:#161920;">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:16px;">' + cand.name + '</b><span style="color:#F7941D;font-weight:700;">Skill ' + cand.skill + '</span></div>' +
           '<div style="font-size:13px;color:#c9d1d9;margin:6px 0;">' + cand.bonus + '</div>' +
-          '<div style="font-size:12px;color:#8b9bb4;margin-bottom:8px;">' + (ru ? 'Запрос ЗП' : 'Asking salary') + ': $' + ask.toLocaleString() + '/мес · ' + (ru ? 'без подписного бонуса' : 'no signing bonus') + '</div>' +
+          '<div style="font-size:12px;color:#8b9bb4;margin-bottom:8px;">' + (ru ? 'Запрос ЗП' : 'Asking salary') + ': $' + ask.toLocaleString() + '/мес · ' + (ru ? 'подписной бонус 50% от ЗП' : '50% salary signing fee') + '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
           '<button onclick="confirmStaffHire(' + i + ',' + offerLow + ')" style="flex:1;min-width:90px;background:#21262d;color:#c9d1d9;border:1px solid #30363d;border-radius:8px;padding:8px 6px;font-weight:700;font-size:12px;">$' + offerLow.toLocaleString() + '</button>' +
           '<button onclick="confirmStaffHire(' + i + ',' + offerMid + ')" style="flex:1;min-width:90px;background:#F7941D;color:#fff;border:0;border-radius:8px;padding:8px 6px;font-weight:700;font-size:12px;">$' + offerMid.toLocaleString() + '</button>' +
@@ -9439,6 +9439,10 @@ async function playerTerminate(src, idx) {
       const team = x.teamId ? teamsDatabase.find(t => t.id === x.teamId) : null;
       const idx = team ? team.players.findIndex(p => p && p.nick === x.nick) : freeAgents.findIndex(p => p && p.nick === x.nick);
       if (idx < 0) return;
+      if (addingFifth && team && team.players.length <= 4) {
+        alert('Нельзя забирать игрока у клуба с четырьмя игроками. Выберите свободного агента или игрока из клуба с пятью.');
+        return;
+      }
       const bought = JSON.parse(JSON.stringify(team ? team.players[idx] : freeAgents[idx]));
       bought.age = x.age; delete bought.ageS; bought.country = bought.country || x.country; bought.potential = x.pot;
       bought.contract = (function(){
