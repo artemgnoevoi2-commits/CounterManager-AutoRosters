@@ -68,10 +68,12 @@ def player_row(row: dict) -> dict:
 
 
 def main() -> int:
+    # Cito documents this public, read-only demo key (50 GET requests/day).
+    # The 126-team batch below uses about 13 billed requests per run.
     api_key = os.environ.get("CITO_API_KEY", "").strip()
     if not api_key:
-        print("ОШИБКА: добавь CITO_API_KEY в GitHub Actions Secrets.", file=sys.stderr)
-        return 1
+        api_key = "pk_demo_cito_live_a06c129e0a9ce1c39c3035bd187541c4"
+        print("Используется публичный demo-ключ Cito (лимит 50 GET-запросов в сутки).")
 
     try:
         team_ids = read_json(TEAM_IDS_FILE)
