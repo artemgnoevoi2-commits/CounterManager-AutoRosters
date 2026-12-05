@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T12:25:52Z",
+  "updatedAt": "2026-12-05T12:55:37Z",
   "source": "Cito API",
   "teams": {
     "furia": {
@@ -2676,6 +2676,105 @@
           "role": "rifler"
         }
       ]
+    },
+    "ecstatic": {
+      "players": []
+    },
+    "forze": {
+      "players": []
+    },
+    "amkal": {
+      "players": []
+    },
+    "betera": {
+      "players": []
+    },
+    "fluxo": {
+      "players": []
+    },
+    "sashi": {
+      "players": [
+        {
+          "nick": "acoR",
+          "realName": "Frederik Gyldstrand",
+          "role": "AWPer"
+        },
+        {
+          "nick": "Zyphon",
+          "realName": "Rasmus Nordfoss",
+          "role": "entry"
+        }
+      ],
+      "coach": {
+        "nick": "HUNDEN",
+        "realName": "Nicolai Petersen"
+      }
+    },
+    "eclot": {
+      "players": []
+    },
+    "brute": {
+      "players": [
+        {
+          "nick": "nbqq",
+          "realName": "Vít Pohlot",
+          "role": "rifler"
+        },
+        {
+          "nick": "ZEDKO",
+          "realName": "Jindřich Chyba",
+          "role": "support"
+        }
+      ]
+    },
+    "sportsbetexpert": {
+      "players": []
+    },
+    "color": {
+      "players": [
+        {
+          "nick": "cronuss",
+          "realName": "Kirill Savin",
+          "role": "entry"
+        },
+        {
+          "nick": "oz1k",
+          "realName": "Alexandr Sevastyanov",
+          "role": "rifler"
+        }
+      ]
+    },
+    "upgrade": {
+      "players": []
+    },
+    "cybershoke": {
+      "players": [],
+      "coach": {
+        "nick": "mzng",
+        "realName": "Aleksandr Belkin"
+      }
+    },
+    "depo": {
+      "players": [
+        {
+          "nick": "wetfy",
+          "realName": "Amirbek Timurov",
+          "role": "AWPer"
+        },
+        {
+          "nick": "sh1seido",
+          "realName": "Axmadjon Sattarov",
+          "role": "rifler"
+        },
+        {
+          "nick": "shoxs",
+          "realName": "Shoxjahon Sultanbaev",
+          "role": "rifler"
+        }
+      ]
+    },
+    "sparta": {
+      "players": []
     }
   }
 }
