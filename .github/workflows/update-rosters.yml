@@ -1,0 +1,58 @@
+name: Update CS2 rosters
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 00:00 in Tallinn during summer time (UTC+3)
+    - cron: "0 21 * * *"
+    # 00:00 in Tallinn during winter time (UTC+2)
+    - cron: "0 22 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cs2-rosters
+  cancel-in-progress: false
+
+jobs:
+  update-rosters:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check whether this is Tallinn midnight
+        id: schedule-check
+        run: |
+          HOUR=$(TZ=Europe/Tallinn date +%H)
+          echo "Tallinn local hour: $HOUR"
+          if [ "$HOUR" = "00" ]; then
+            echo "run_update=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_update=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out repository
+        if: github.event_name == 'workflow_dispatch' || steps.schedule-check.outputs.run_update == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: github.event_name == 'workflow_dispatch' || steps.schedule-check.outputs.run_update == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update rosters
+        if: github.event_name == 'workflow_dispatch' || steps.schedule-check.outputs.run_update == 'true'
+        run: python scripts/update_rosters.py
+
+      - name: Commit updated roster data
+        if: github.event_name == 'workflow_dispatch' || steps.schedule-check.outputs.run_update == 'true'
+        run: |
+          if git diff --quiet -- rosters.json; then
+            echo "No roster changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rosters.json
+          git commit -m "Update CS2 rosters"
+          git push
