@@ -8362,23 +8362,73 @@ function pushInbox(icon, text) {
         if (!careerData || !careerData.world) return;
         applyTransfers();
         const season = careerData.world.season || 1;
-        const myTier = careerData.world.myTier || 4;
-        const budgets = { 1: 120000, 2: 60000, 3: 30000, 4: 12000 };
+        careerData.aiBal = careerData.aiBal || {};
+        careerData.tr = careerData.tr || { rosters: {}, fa: null };
+
         teamsDatabase.forEach(team => {
-          if (!team.players || team.id === careerData.teamId) return;
+          if (!team || team.id === careerData.teamId) return;
+          if (!Array.isArray(team.players)) team.players = [];
+          const count = team.players.length;
+          if (count >= 5) {
+            // Полные составы могут улучшать слабейшего игрока, как и раньше.
+          } else if (count < 5) {
+            // Если в команде меньше пяти игроков, ИИ в первую очередь ищет
+            // свободного агента для пустого места. Игрок не выкупается у клуба:
+            // трансферная сумма равна нулю.
+            const tier = mkTierOf(team.id) || team.tier || 4;
+            const fas = freeAgents.filter(p => p && p.aim != null &&
+              !teamsDatabase.some(t => t.id !== team.id &&
+                (t.players || []).some(q => q && String(q.nick).toLowerCase() === String(p.nick).toLowerCase())));
+            if (!fas.length) return;
+            const roles = team.players.map(p => String(p.role || '').toLowerCase());
+            const needAwp = !roles.some(r => /awp/.test(r));
+            const needIgl = !roles.some(r => /igl/.test(r));
+            fas.sort((a, b) => calcPlayerRating(b) - calcPlayerRating(a));
+            let pick = null;
+            for (const p of fas) {
+              const role = String(p.role || '').toLowerCase();
+              const rating = calcPlayerRating(p);
+              if (!pick) pick = p;
+              if ((needAwp && /awp/.test(role)) || (needIgl && /igl/.test(role))) { pick = p; break; }
+              if (rating >= 60) { pick = p; break; }
+            }
+            if (!pick) return;
+            // Не оставляем клубы без игроков: чем меньше состав, тем выше шанс
+            // подписания на текущем игровом туре.
+            const chance = count <= 2 ? 0.95 : count === 3 ? 0.85 : 0.75;
+            if (Math.random() > chance) return;
+            const fi = freeAgents.indexOf(pick);
+            if (fi < 0) return;
+            const signed = JSON.parse(JSON.stringify(pick));
+            signed.age = mkAgeOf(pick, season);
+            delete signed.ageS;
+            const rating = calcPlayerRating(signed);
+            signed.contract = signed.contract || {
+              salary: Math.max(500, Math.round(rating * (tier === 1 ? 260 : tier === 2 ? 180 : tier === 3 ? 110 : 70) / 50) * 50),
+              years: 1, signedSeason: season, extensionsUsed: 0,
+              listed: null, listPrice: 0, releaseClause: 0
+            };
+            freeAgents.splice(fi, 1);
+            team.players.push(signed);
+            careerData.tr.rosters[team.id] = JSON.parse(JSON.stringify(team.players));
+            careerData.tr.fa = JSON.parse(JSON.stringify(freeAgents));
+            try {
+              newsAdd('transfer', '📝', (team.tag || team.name) + ' подписал свободного агента ' + signed.nick + ' (' + rating + ') бесплатно. Состав: ' + team.players.length + '/5');
+            } catch (e) {}
+            return;
+          }
+
+          // Для полного состава сохраняем прежнюю логику замены слабейшего игрока.
           const tier = mkTierOf(team.id) || team.tier || 4;
-          let budget = aiBudgetOf(team, tier);
-          // нужные роли
+          const budget = aiBudgetOf(team, tier);
           const roles = team.players.map(p => String(p.role || '').toLowerCase());
           const needAwp = !roles.some(r => /awp/.test(r));
           const needIgl = !roles.some(r => /igl/.test(r));
-          // самый слабый в составе
           let weakIdx = 0, weakR = 99;
           team.players.forEach((p, i) => {
             const r = calcPlayerRating(p);
             if (r < weakR) { weakR = r; weakIdx = i; }
           });
-          // кандидаты FA
           const fas = freeAgents.filter(p => p && p.aim != null);
           if (!fas.length) return;
           fas.sort((a, b) => calcPlayerRating(b) - calcPlayerRating(a));
@@ -8393,8 +8443,7 @@ function pushInbox(icon, text) {
             if (needIgl && /igl/.test(role) && r >= weakR - 2) { pick = { p, price }; break; }
             if (r >= weakR + 3) { pick = { p, price }; break; }
           }
-          if (!pick) return;
-          if (Math.random() > 0.35) return; // не каждый тур
+          if (!pick || Math.random() > 0.35) return;
           const fi = freeAgents.indexOf(pick.p);
           if (fi < 0) return;
           const signed = JSON.parse(JSON.stringify(pick.p));
@@ -8402,11 +8451,13 @@ function pushInbox(icon, text) {
           const out = team.players[weakIdx];
           freeAgents[fi] = JSON.parse(JSON.stringify(out));
           team.players[weakIdx] = signed;
-          careerData.tr = careerData.tr || { rosters: {}, fa: null };
           careerData.tr.rosters[team.id] = JSON.parse(JSON.stringify(team.players));
           careerData.tr.fa = JSON.parse(JSON.stringify(freeAgents));
-          careerData.aiBal[team.id] = (careerData.aiBal[team.id] || 0) - Math.round(pick.price * 0.3);   // подписание тратит бюджет клуба
-          try { const rr = calcPlayerRating(signed); if (tier <= 2 || rr >= 78) newsAdd('transfer', '🔁', (team.tag || team.name) + ' подписал ' + signed.nick + ' (' + rr + ') из свободных агентов'); } catch (e) { }
+          careerData.aiBal[team.id] = (careerData.aiBal[team.id] || 0) - Math.round(pick.price * 0.3);
+          try {
+            const rr = calcPlayerRating(signed);
+            if (tier <= 2 || rr >= 78) newsAdd('transfer', '🔁', (team.tag || team.name) + ' подписал ' + signed.nick + ' (' + rr + ') из свободных агентов');
+          } catch (e) {}
         });
       } catch (e) {}
     }
