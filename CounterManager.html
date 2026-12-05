@@ -4898,7 +4898,7 @@ function cmApplyRosterFeed(feed) {
   return true;
 }
 async function cmRefreshProfessionalRosters() {
-  if (CM_ROSTER_REFRESH_RUNNING || !CM_ROSTER_FEED_URL || CM_ROSTER_FEED_URL.includes('artemgnoevoi2-commits/CounterManager-AutoRosters')) return;
+  if (CM_ROSTER_REFRESH_RUNNING || !CM_ROSTER_FEED_URL || CM_ROSTER_FEED_URL.includes('YOUR_GITHUB_USERNAME') || CM_ROSTER_FEED_URL.includes('YOUR_REPOSITORY')) return;
   CM_ROSTER_REFRESH_RUNNING = true;
   try {
     const response = await fetch(CM_ROSTER_FEED_URL + (CM_ROSTER_FEED_URL.includes('?') ? '&' : '?') + 'cacheBust=' + Date.now(), { cache: 'no-store' });
