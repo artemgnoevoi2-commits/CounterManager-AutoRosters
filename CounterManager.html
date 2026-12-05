@@ -4852,7 +4852,7 @@ function cmApplyRosterFeed(feed) {
     const row = feed.teams[id];
     const team = teamsDatabase.find(t => t.id === id);
     // Four-player teams are valid; the fifth player is signed by the user before a match.
-    if (!team || !row || !Array.isArray(row.players) || ![4, 5].includes(row.players.length)) return;
+    if (!team || !row || !Array.isArray(row.players) || row.players.length > 5) return;
     const names = row.players.map(p => String(p && p.nick || '').trim().toLowerCase());
     if (names.some(n => !n) || new Set(names).size !== names.length) return;
     const oldByNick = new Map((team.players || []).map(p => [String(p.nick).toLowerCase(), p]));
@@ -8420,6 +8420,9 @@ function pushInbox(icon, text) {
       if (c && c.academy) c.academy.players.forEach(p => mine.add(p.nick));
       const season = (c && c.world && c.world.season) || 1;
       const seen = new Set();
+      // Игрок из актуального состава клуба не должен одновременно числиться свободным агентом.
+      const assigned = new Set();
+      teamsDatabase.forEach(t => (t.players || []).forEach(p => { if (p && p.nick) assigned.add(String(p.nick).toLowerCase()); }));
       const add = (p, team) => {
         if (!p || p.aim == null || mine.has(p.nick) || /coach/i.test(p.role || '') || seen.has(p.nick)) return;
         seen.add(p.nick);
@@ -8438,7 +8441,7 @@ function pushInbox(icon, text) {
         out.push(x);
       };
       teamsDatabase.forEach(t => { if (!c || t.id !== c.teamId) t.players.forEach(p => add(p, t)); });
-      freeAgents.forEach(p => add(p, null));
+      freeAgents.forEach(p => { if (p && !assigned.has(String(p.nick || '').toLowerCase())) add(p, null); });
       return out;
     }
 
@@ -9174,6 +9177,7 @@ async function playerTerminate(src, idx) {
       const x = mk.cur, c = careerData, t = mk.ct;
       ensureExtras();
       const nb = c.bench.length, free = BENCH_MAX - nb;
+      const missing = Math.max(0, 5 - c.players.length);
       const rows = c.players.map((p, j) =>
         '<div class="mk-rep" style="cursor:default;"><div>' +
         '<div style="font-weight:600;color:#e6edf3;">' + (countryFlags[pCountry(p)] || '') + ' ' + escHtml(p.nick) + ' <span style="color:#3B9AE1;font-size:13px;">' + calcPlayerRating(p) + '</span></div>' +
@@ -9183,7 +9187,8 @@ async function playerTerminate(src, idx) {
       document.getElementById('mk-box').innerHTML =
         '<div class="ts-grab"></div>' +
         '<div class="ts-head"><div><div class="ts-name">' + escHtml(x.nick) + ' согласен ✓</div><div class="ts-sub">' + fmtUsd(t.salary) + ' / год · ' + t.years + ' ' + yearsWord(t.years) + '</div></div><div class="ts-x" onclick="mkClose()">✕</div></div>' +
-        '<div class="mk-cash" style="text-align:left;margin:0 0 6px;">Кого заменить в основе? Игрока можно убрать в запас (мест: <b>' + free + '</b> из ' + BENCH_MAX + ') или отпустить в свободные агенты.</div>' + rows +
+        '<div class="mk-cash" style="text-align:left;margin:0 0 6px;">' + (missing > 0 ? 'В основе не хватает ' + missing + ' игроков. Можно подписать агента прямо в основу.' : 'Кого заменить в основе? Игрока можно убрать в запас или отпустить в свободные агенты.') + '</div>' + rows +
+        (missing > 0 ? '<button class="mk-buy" onclick="mkSignDo(-1,\'fill\')">ДОБАВИТЬ В ОСНОВУ · заполнить место</button>' : '') +
         (free > 0 ? '<button class="mk-buy" style="background:#232833;" onclick="mkSignDo(-1,\'direct\')">Взять сразу в запас (основа без изменений)</button>' : '') +
         '<div class="mk-act"><button class="sec" onclick="mkCtRefresh()">НАЗАД</button></div>';
     }
@@ -9191,9 +9196,10 @@ async function playerTerminate(src, idx) {
       const x = mk.cur, c = careerData, t = mk.ct;
       if (!x || x.tier || !t) return;
       ensureExtras(); applyTransfers();
-      const out = mode === 'direct' ? null : c.players[j];
-      if (mode !== 'direct' && !out) return;
+      const out = (mode === 'direct' || mode === 'fill') ? null : c.players[j];
+      if (mode !== 'direct' && mode !== 'fill' && !out) return;
       if ((mode === 'bench' || mode === 'direct') && c.bench.length >= BENCH_MAX) return;
+      if (mode === 'fill' && c.players.length >= 5) return;
       const idx = freeAgents.indexOf(x.p);
       if (idx < 0) return;
       const season = (c.world && c.world.season) || 1;
@@ -9208,7 +9214,11 @@ async function playerTerminate(src, idx) {
         releaseClause: Math.max(500, Math.round(t.salary * t.years * 0.55 / 50) * 50)
       };
       let note;
-      if (mode === 'direct') {
+      if (mode === 'fill') {
+        freeAgents.splice(idx, 1);
+        c.players.push(signed);
+        note = signed.nick + ' добавлен в основу. Теперь ' + c.players.length + '/5.';
+      } else if (mode === 'direct') {
         freeAgents.splice(idx, 1);
         c.bench.push(signed);
         note = signed.nick + ' в запасе.';
