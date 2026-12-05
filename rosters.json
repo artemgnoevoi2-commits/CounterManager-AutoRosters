@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T12:55:37Z",
+  "updatedAt": "2026-12-05T21:43:09Z",
   "source": "Cito API",
   "teams": {
     "furia": {
@@ -681,13 +681,13 @@
           "role": "entry"
         },
         {
-          "nick": "faveN",
-          "realName": "Josef Baumann",
+          "nick": "blameF",
+          "realName": "Benjamin Bremer",
           "role": "rifler"
         },
         {
-          "nick": "blameF",
-          "realName": "Benjamin Bremer",
+          "nick": "faveN",
+          "realName": "Josef Baumann",
           "role": "rifler"
         }
       ],
