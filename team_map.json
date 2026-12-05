@@ -1,0 +1,506 @@
+{
+  "furia": {
+    "name": "FURIA Esports",
+    "tag": "FURIA"
+  },
+  "vitality": {
+    "name": "Team Vitality",
+    "tag": "Vitality"
+  },
+  "spirit": {
+    "name": "Team Spirit",
+    "tag": "Spirit"
+  },
+  "falcons": {
+    "name": "Team Falcons",
+    "tag": "Falcons"
+  },
+  "mouz": {
+    "name": "MOUZ",
+    "tag": "MOUZ"
+  },
+  "legacy": {
+    "name": "Legacy",
+    "tag": "Legacy"
+  },
+  "g2": {
+    "name": "G2 Esports",
+    "tag": "G2"
+  },
+  "fut": {
+    "name": "FUT Esports",
+    "tag": "FUT"
+  },
+  "aurora": {
+    "name": "Aurora Gaming",
+    "tag": "Aurora"
+  },
+  "navi": {
+    "name": "Natus Vincere",
+    "tag": "NAVI"
+  },
+  "betboom": {
+    "name": "BetBoom Team",
+    "tag": "BB"
+  },
+  "mongolz": {
+    "name": "The MongolZ",
+    "tag": "MongolZ"
+  },
+  "nemiga": {
+    "name": "Nemiga Gaming",
+    "tag": "Nemiga"
+  },
+  "1win": {
+    "name": "1win",
+    "tag": "1win"
+  },
+  "astralis": {
+    "name": "Astralis",
+    "tag": "Astralis"
+  },
+  "nip": {
+    "name": "Ninjas in Pyjamas",
+    "tag": "NiP"
+  },
+  "parivision": {
+    "name": "PARIVISION",
+    "tag": "PARIVISION"
+  },
+  "heroic": {
+    "name": "HEROIC",
+    "tag": "HEROIC"
+  },
+  "mibr": {
+    "name": "MIBR",
+    "tag": "MIBR"
+  },
+  "faze": {
+    "name": "FaZe Clan",
+    "tag": "FaZe"
+  },
+  "liquid": {
+    "name": "Team Liquid",
+    "tag": "Liquid"
+  },
+  "9z": {
+    "name": "9z Team",
+    "tag": "9z"
+  },
+  "ecstatic": {
+    "name": "ECSTATIC",
+    "tag": "ECS"
+  },
+  "gamerlegion": {
+    "name": "GamerLegion",
+    "tag": "GL"
+  },
+  "big": {
+    "name": "BIG",
+    "tag": "BIG"
+  },
+  "b8": {
+    "name": "B8",
+    "tag": "B8"
+  },
+  "fnatic": {
+    "name": "fnatic",
+    "tag": "fnatic"
+  },
+  "lynnvision": {
+    "name": "Lynn Vision",
+    "tag": "LV"
+  },
+  "m80": {
+    "name": "M80",
+    "tag": "M80"
+  },
+  "eternalfire": {
+    "name": "Eternal Fire",
+    "tag": "EF"
+  },
+  "forze": {
+    "name": "FORZE Esports",
+    "tag": "FORZE"
+  },
+  "amkal": {
+    "name": "AMKAL Esports",
+    "tag": "AMKAL"
+  },
+  "alliance": {
+    "name": "Alliance",
+    "tag": "ALL"
+  },
+  "9ine": {
+    "name": "9INE",
+    "tag": "9INE"
+  },
+  "monte": {
+    "name": "Monte",
+    "tag": "Monte"
+  },
+  "itb": {
+    "name": "Into The Breach",
+    "tag": "ITB"
+  },
+  "sinners": {
+    "name": "SINNERS Esports",
+    "tag": "SINNERS"
+  },
+  "metizport": {
+    "name": "Metizport",
+    "tag": "Metiz"
+  },
+  "sangal": {
+    "name": "Sangal",
+    "tag": "Sangal"
+  },
+  "iberiansoul": {
+    "name": "Iberian Soul",
+    "tag": "IBS"
+  },
+  "chinggis": {
+    "name": "Chinggis Warriors",
+    "tag": "CW"
+  },
+  "passionua": {
+    "name": "Passion UA",
+    "tag": "PSN"
+  },
+  "betera": {
+    "name": "Betera Esports",
+    "tag": "BTR"
+  },
+  "fluxo": {
+    "name": "Fluxo",
+    "tag": "FLX"
+  },
+  "ww": {
+    "name": "WW Team",
+    "tag": "WW"
+  },
+  "sashi": {
+    "name": "Sashi Esport",
+    "tag": "SSH"
+  },
+  "zerotenacity": {
+    "name": "Zero Tenacity",
+    "tag": "Z10"
+  },
+  "eclot": {
+    "name": "ECLOT",
+    "tag": "ECLOT"
+  },
+  "100thieves": {
+    "name": "100 Thieves",
+    "tag": "100 Thieves"
+  },
+  "hotu": {
+    "name": "HOTU",
+    "tag": "HOTU"
+  },
+  "dendele": {
+    "name": "DENDELE",
+    "tag": "DENDELE"
+  },
+  "virtuspro": {
+    "name": "Virtus.pro",
+    "tag": "Virtus.pro"
+  },
+  "k27": {
+    "name": "K27",
+    "tag": "K27"
+  },
+  "innercircle": {
+    "name": "Inner Circle",
+    "tag": "Inner Circle"
+  },
+  "imperial": {
+    "name": "Imperial",
+    "tag": "Imperial"
+  },
+  "jijiehao": {
+    "name": "JiJieHao",
+    "tag": "JiJieHao"
+  },
+  "wildcard": {
+    "name": "Wildcard",
+    "tag": "Wildcard"
+  },
+  "magic": {
+    "name": "magic",
+    "tag": "magic"
+  },
+  "nemesis": {
+    "name": "Nemesis",
+    "tag": "Nemesis"
+  },
+  "bbl": {
+    "name": "BBL",
+    "tag": "BBL"
+  },
+  "luminosity": {
+    "name": "Luminosity",
+    "tag": "Luminosity"
+  },
+  "envy": {
+    "name": "Envy",
+    "tag": "Envy"
+  },
+  "flyquest": {
+    "name": "FlyQuest",
+    "tag": "FlyQuest"
+  },
+  "bcgame": {
+    "name": "BC.Game",
+    "tag": "BC.Game"
+  },
+  "nrg": {
+    "name": "NRG",
+    "tag": "NRG"
+  },
+  "tyloo": {
+    "name": "TYLOO",
+    "tag": "TYLOO"
+  },
+  "bestia": {
+    "name": "BESTIA",
+    "tag": "BESTIA"
+  },
+  "fokus": {
+    "name": "FOKUS",
+    "tag": "FOKUS"
+  },
+  "betclic": {
+    "name": "Betclic",
+    "tag": "Betclic"
+  },
+  "private": {
+    "name": "PRIVATE",
+    "tag": "PRIVATE"
+  },
+  "pain": {
+    "name": "paiN",
+    "tag": "paiN"
+  },
+  "nucleartigeres": {
+    "name": "Nuclear TigeRES",
+    "tag": "Nuclear TigeRES"
+  },
+  "phantom": {
+    "name": "Phantom",
+    "tag": "Phantom"
+  },
+  "saw": {
+    "name": "SAW",
+    "tag": "SAW"
+  },
+  "unity": {
+    "name": "UNiTY",
+    "tag": "UNiTY"
+  },
+  "eyeballers": {
+    "name": "EYEBALLERS",
+    "tag": "EYEBALLERS"
+  },
+  "nexus": {
+    "name": "Nexus",
+    "tag": "Nexus"
+  },
+  "pure": {
+    "name": "PURE",
+    "tag": "PURE"
+  },
+  "5star": {
+    "name": "5star",
+    "tag": "5star"
+  },
+  "brute": {
+    "name": "BRUTE",
+    "tag": "BRUTE"
+  },
+  "nexvoid": {
+    "name": "NEXVOID",
+    "tag": "NEXVOID"
+  },
+  "rbls": {
+    "name": "RBLS",
+    "tag": "RBLS"
+  },
+  "wbt": {
+    "name": "WBT",
+    "tag": "WBT"
+  },
+  "sportsbetexpert": {
+    "name": "SportsBetExpert",
+    "tag": "SportsBetExpert"
+  },
+  "infinite": {
+    "name": "INFINITE",
+    "tag": "INFINITE"
+  },
+  "quazar": {
+    "name": "QUAZAR",
+    "tag": "QUAZAR"
+  },
+  "barca": {
+    "name": "BARCA",
+    "tag": "BARCA"
+  },
+  "blackphoenix": {
+    "name": "Black Phoenix",
+    "tag": "Black Phoenix"
+  },
+  "color": {
+    "name": "Color",
+    "tag": "Color"
+  },
+  "voca": {
+    "name": "Voca",
+    "tag": "Voca"
+  },
+  "acend": {
+    "name": "Acend",
+    "tag": "Acend"
+  },
+  "aimclub": {
+    "name": "aimclub",
+    "tag": "aimclub"
+  },
+  "basementboys": {
+    "name": "BASEMENT BOYS",
+    "tag": "BASEMENT BOYS"
+  },
+  "lazercats": {
+    "name": "Lazer Cats",
+    "tag": "Lazer Cats"
+  },
+  "galorys": {
+    "name": "Galorys",
+    "tag": "Galorys"
+  },
+  "upgrade": {
+    "name": "UPGRADE",
+    "tag": "UPGRADE"
+  },
+  "shinden": {
+    "name": "ShindeN",
+    "tag": "ShindeN"
+  },
+  "alterego": {
+    "name": "Alter Ego",
+    "tag": "Alter Ego"
+  },
+  "nt": {
+    "name": "NT",
+    "tag": "NT"
+  },
+  "baks": {
+    "name": "BAKS",
+    "tag": "BAKS"
+  },
+  "withoutaroof": {
+    "name": "Without a Roof",
+    "tag": "Without a Roof"
+  },
+  "exinox": {
+    "name": "ex-INOX",
+    "tag": "ex-INOX"
+  },
+  "omega": {
+    "name": "Omega",
+    "tag": "Omega"
+  },
+  "bountyhunters": {
+    "name": "Bounty Hunters",
+    "tag": "Bounty Hunters"
+  },
+  "cybershoke": {
+    "name": "CYBERSHOKE",
+    "tag": "CYBERSHOKE"
+  },
+  "astral": {
+    "name": "ASTRAL",
+    "tag": "ASTRAL"
+  },
+  "lag": {
+    "name": "LAG",
+    "tag": "LAG"
+  },
+  "betm": {
+    "name": "BET-M",
+    "tag": "BET-M"
+  },
+  "thehuns": {
+    "name": "The Huns",
+    "tag": "The Huns"
+  },
+  "genone": {
+    "name": "GenOne",
+    "tag": "GenOne"
+  },
+  "butterfly": {
+    "name": "Butterfly",
+    "tag": "Butterfly"
+  },
+  "exrustec": {
+    "name": "ex-RUSTEC",
+    "tag": "ex-RUSTEC"
+  },
+  "pcific": {
+    "name": "PCIFIC",
+    "tag": "PCIFIC"
+  },
+  "justplayers": {
+    "name": "Just Players",
+    "tag": "Just Players"
+  },
+  "depo": {
+    "name": "DEPO",
+    "tag": "DEPO"
+  },
+  "exence": {
+    "name": "ex-ENCE",
+    "tag": "ex-ENCE"
+  },
+  "runeeaters": {
+    "name": "Rune Eaters",
+    "tag": "Rune Eaters"
+  },
+  "turmadopagode": {
+    "name": "Turma do Pagode",
+    "tag": "Turma do Pagode"
+  },
+  "state": {
+    "name": "STATE",
+    "tag": "STATE"
+  },
+  "havu": {
+    "name": "HAVU",
+    "tag": "HAVU"
+  },
+  "sparta": {
+    "name": "SPARTA",
+    "tag": "SPARTA"
+  },
+  "rareatom": {
+    "name": "Rare Atom",
+    "tag": "Rare Atom"
+  },
+  "marsborne": {
+    "name": "Marsborne",
+    "tag": "Marsborne"
+  },
+  "illyrians": {
+    "name": "Illyrians",
+    "tag": "Illyrians"
+  },
+  "abyssal": {
+    "name": "Abyssal",
+    "tag": "Abyssal"
+  },
+  "balkanoutlaws": {
+    "name": "Balkan Outlaws",
+    "tag": "Balkan Outlaws"
+  }
+}

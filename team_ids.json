@@ -1,0 +1,632 @@
+[
+  {
+    "gameId": "furia",
+    "name": "FURIA Esports",
+    "tag": "FURIA"
+  },
+  {
+    "gameId": "vitality",
+    "name": "Team Vitality",
+    "tag": "Vitality"
+  },
+  {
+    "gameId": "spirit",
+    "name": "Team Spirit",
+    "tag": "Spirit"
+  },
+  {
+    "gameId": "falcons",
+    "name": "Team Falcons",
+    "tag": "Falcons"
+  },
+  {
+    "gameId": "mouz",
+    "name": "MOUZ",
+    "tag": "MOUZ"
+  },
+  {
+    "gameId": "legacy",
+    "name": "Legacy",
+    "tag": "Legacy"
+  },
+  {
+    "gameId": "g2",
+    "name": "G2 Esports",
+    "tag": "G2"
+  },
+  {
+    "gameId": "fut",
+    "name": "FUT Esports",
+    "tag": "FUT"
+  },
+  {
+    "gameId": "aurora",
+    "name": "Aurora Gaming",
+    "tag": "Aurora"
+  },
+  {
+    "gameId": "navi",
+    "name": "Natus Vincere",
+    "tag": "NAVI"
+  },
+  {
+    "gameId": "betboom",
+    "name": "BetBoom Team",
+    "tag": "BB"
+  },
+  {
+    "gameId": "mongolz",
+    "name": "The MongolZ",
+    "tag": "MongolZ"
+  },
+  {
+    "gameId": "nemiga",
+    "name": "Nemiga Gaming",
+    "tag": "Nemiga"
+  },
+  {
+    "gameId": "1win",
+    "name": "1win",
+    "tag": "1win"
+  },
+  {
+    "gameId": "astralis",
+    "name": "Astralis",
+    "tag": "Astralis"
+  },
+  {
+    "gameId": "nip",
+    "name": "Ninjas in Pyjamas",
+    "tag": "NiP"
+  },
+  {
+    "gameId": "parivision",
+    "name": "PARIVISION",
+    "tag": "PARIVISION"
+  },
+  {
+    "gameId": "heroic",
+    "name": "HEROIC",
+    "tag": "HEROIC"
+  },
+  {
+    "gameId": "mibr",
+    "name": "MIBR",
+    "tag": "MIBR"
+  },
+  {
+    "gameId": "faze",
+    "name": "FaZe Clan",
+    "tag": "FaZe"
+  },
+  {
+    "gameId": "liquid",
+    "name": "Team Liquid",
+    "tag": "Liquid"
+  },
+  {
+    "gameId": "9z",
+    "name": "9z Team",
+    "tag": "9z"
+  },
+  {
+    "gameId": "ecstatic",
+    "name": "ECSTATIC",
+    "tag": "ECS"
+  },
+  {
+    "gameId": "gamerlegion",
+    "name": "GamerLegion",
+    "tag": "GL"
+  },
+  {
+    "gameId": "big",
+    "name": "BIG",
+    "tag": "BIG"
+  },
+  {
+    "gameId": "b8",
+    "name": "B8",
+    "tag": "B8"
+  },
+  {
+    "gameId": "fnatic",
+    "name": "fnatic",
+    "tag": "fnatic"
+  },
+  {
+    "gameId": "lynnvision",
+    "name": "Lynn Vision",
+    "tag": "LV"
+  },
+  {
+    "gameId": "m80",
+    "name": "M80",
+    "tag": "M80"
+  },
+  {
+    "gameId": "eternalfire",
+    "name": "Eternal Fire",
+    "tag": "EF"
+  },
+  {
+    "gameId": "forze",
+    "name": "FORZE Esports",
+    "tag": "FORZE"
+  },
+  {
+    "gameId": "amkal",
+    "name": "AMKAL Esports",
+    "tag": "AMKAL"
+  },
+  {
+    "gameId": "alliance",
+    "name": "Alliance",
+    "tag": "ALL"
+  },
+  {
+    "gameId": "9ine",
+    "name": "9INE",
+    "tag": "9INE"
+  },
+  {
+    "gameId": "monte",
+    "name": "Monte",
+    "tag": "Monte"
+  },
+  {
+    "gameId": "itb",
+    "name": "Into The Breach",
+    "tag": "ITB"
+  },
+  {
+    "gameId": "sinners",
+    "name": "SINNERS Esports",
+    "tag": "SINNERS"
+  },
+  {
+    "gameId": "metizport",
+    "name": "Metizport",
+    "tag": "Metiz"
+  },
+  {
+    "gameId": "sangal",
+    "name": "Sangal",
+    "tag": "Sangal"
+  },
+  {
+    "gameId": "iberiansoul",
+    "name": "Iberian Soul",
+    "tag": "IBS"
+  },
+  {
+    "gameId": "chinggis",
+    "name": "Chinggis Warriors",
+    "tag": "CW"
+  },
+  {
+    "gameId": "passionua",
+    "name": "Passion UA",
+    "tag": "PSN"
+  },
+  {
+    "gameId": "betera",
+    "name": "Betera Esports",
+    "tag": "BTR"
+  },
+  {
+    "gameId": "fluxo",
+    "name": "Fluxo",
+    "tag": "FLX"
+  },
+  {
+    "gameId": "ww",
+    "name": "WW Team",
+    "tag": "WW"
+  },
+  {
+    "gameId": "sashi",
+    "name": "Sashi Esport",
+    "tag": "SSH"
+  },
+  {
+    "gameId": "zerotenacity",
+    "name": "Zero Tenacity",
+    "tag": "Z10"
+  },
+  {
+    "gameId": "eclot",
+    "name": "ECLOT",
+    "tag": "ECLOT"
+  },
+  {
+    "gameId": "100thieves",
+    "name": "100 Thieves",
+    "tag": "100 Thieves"
+  },
+  {
+    "gameId": "hotu",
+    "name": "HOTU",
+    "tag": "HOTU"
+  },
+  {
+    "gameId": "dendele",
+    "name": "DENDELE",
+    "tag": "DENDELE"
+  },
+  {
+    "gameId": "virtuspro",
+    "name": "Virtus.pro",
+    "tag": "Virtus.pro"
+  },
+  {
+    "gameId": "k27",
+    "name": "K27",
+    "tag": "K27"
+  },
+  {
+    "gameId": "innercircle",
+    "name": "Inner Circle",
+    "tag": "Inner Circle"
+  },
+  {
+    "gameId": "imperial",
+    "name": "Imperial",
+    "tag": "Imperial"
+  },
+  {
+    "gameId": "jijiehao",
+    "name": "JiJieHao",
+    "tag": "JiJieHao"
+  },
+  {
+    "gameId": "wildcard",
+    "name": "Wildcard",
+    "tag": "Wildcard"
+  },
+  {
+    "gameId": "magic",
+    "name": "magic",
+    "tag": "magic"
+  },
+  {
+    "gameId": "nemesis",
+    "name": "Nemesis",
+    "tag": "Nemesis"
+  },
+  {
+    "gameId": "bbl",
+    "name": "BBL",
+    "tag": "BBL"
+  },
+  {
+    "gameId": "luminosity",
+    "name": "Luminosity",
+    "tag": "Luminosity"
+  },
+  {
+    "gameId": "envy",
+    "name": "Envy",
+    "tag": "Envy"
+  },
+  {
+    "gameId": "flyquest",
+    "name": "FlyQuest",
+    "tag": "FlyQuest"
+  },
+  {
+    "gameId": "bcgame",
+    "name": "BC.Game",
+    "tag": "BC.Game"
+  },
+  {
+    "gameId": "nrg",
+    "name": "NRG",
+    "tag": "NRG"
+  },
+  {
+    "gameId": "tyloo",
+    "name": "TYLOO",
+    "tag": "TYLOO"
+  },
+  {
+    "gameId": "bestia",
+    "name": "BESTIA",
+    "tag": "BESTIA"
+  },
+  {
+    "gameId": "fokus",
+    "name": "FOKUS",
+    "tag": "FOKUS"
+  },
+  {
+    "gameId": "betclic",
+    "name": "Betclic",
+    "tag": "Betclic"
+  },
+  {
+    "gameId": "private",
+    "name": "PRIVATE",
+    "tag": "PRIVATE"
+  },
+  {
+    "gameId": "pain",
+    "name": "paiN",
+    "tag": "paiN"
+  },
+  {
+    "gameId": "nucleartigeres",
+    "name": "Nuclear TigeRES",
+    "tag": "Nuclear TigeRES"
+  },
+  {
+    "gameId": "phantom",
+    "name": "Phantom",
+    "tag": "Phantom"
+  },
+  {
+    "gameId": "saw",
+    "name": "SAW",
+    "tag": "SAW"
+  },
+  {
+    "gameId": "unity",
+    "name": "UNiTY",
+    "tag": "UNiTY"
+  },
+  {
+    "gameId": "eyeballers",
+    "name": "EYEBALLERS",
+    "tag": "EYEBALLERS"
+  },
+  {
+    "gameId": "nexus",
+    "name": "Nexus",
+    "tag": "Nexus"
+  },
+  {
+    "gameId": "pure",
+    "name": "PURE",
+    "tag": "PURE"
+  },
+  {
+    "gameId": "5star",
+    "name": "5star",
+    "tag": "5star"
+  },
+  {
+    "gameId": "brute",
+    "name": "BRUTE",
+    "tag": "BRUTE"
+  },
+  {
+    "gameId": "nexvoid",
+    "name": "NEXVOID",
+    "tag": "NEXVOID"
+  },
+  {
+    "gameId": "rbls",
+    "name": "RBLS",
+    "tag": "RBLS"
+  },
+  {
+    "gameId": "wbt",
+    "name": "WBT",
+    "tag": "WBT"
+  },
+  {
+    "gameId": "sportsbetexpert",
+    "name": "SportsBetExpert",
+    "tag": "SportsBetExpert"
+  },
+  {
+    "gameId": "infinite",
+    "name": "INFINITE",
+    "tag": "INFINITE"
+  },
+  {
+    "gameId": "quazar",
+    "name": "QUAZAR",
+    "tag": "QUAZAR"
+  },
+  {
+    "gameId": "barca",
+    "name": "BARCA",
+    "tag": "BARCA"
+  },
+  {
+    "gameId": "blackphoenix",
+    "name": "Black Phoenix",
+    "tag": "Black Phoenix"
+  },
+  {
+    "gameId": "color",
+    "name": "Color",
+    "tag": "Color"
+  },
+  {
+    "gameId": "voca",
+    "name": "Voca",
+    "tag": "Voca"
+  },
+  {
+    "gameId": "acend",
+    "name": "Acend",
+    "tag": "Acend"
+  },
+  {
+    "gameId": "aimclub",
+    "name": "aimclub",
+    "tag": "aimclub"
+  },
+  {
+    "gameId": "basementboys",
+    "name": "BASEMENT BOYS",
+    "tag": "BASEMENT BOYS"
+  },
+  {
+    "gameId": "lazercats",
+    "name": "Lazer Cats",
+    "tag": "Lazer Cats"
+  },
+  {
+    "gameId": "galorys",
+    "name": "Galorys",
+    "tag": "Galorys"
+  },
+  {
+    "gameId": "upgrade",
+    "name": "UPGRADE",
+    "tag": "UPGRADE"
+  },
+  {
+    "gameId": "shinden",
+    "name": "ShindeN",
+    "tag": "ShindeN"
+  },
+  {
+    "gameId": "alterego",
+    "name": "Alter Ego",
+    "tag": "Alter Ego"
+  },
+  {
+    "gameId": "nt",
+    "name": "NT",
+    "tag": "NT"
+  },
+  {
+    "gameId": "baks",
+    "name": "BAKS",
+    "tag": "BAKS"
+  },
+  {
+    "gameId": "withoutaroof",
+    "name": "Without a Roof",
+    "tag": "Without a Roof"
+  },
+  {
+    "gameId": "exinox",
+    "name": "ex-INOX",
+    "tag": "ex-INOX"
+  },
+  {
+    "gameId": "omega",
+    "name": "Omega",
+    "tag": "Omega"
+  },
+  {
+    "gameId": "bountyhunters",
+    "name": "Bounty Hunters",
+    "tag": "Bounty Hunters"
+  },
+  {
+    "gameId": "cybershoke",
+    "name": "CYBERSHOKE",
+    "tag": "CYBERSHOKE"
+  },
+  {
+    "gameId": "astral",
+    "name": "ASTRAL",
+    "tag": "ASTRAL"
+  },
+  {
+    "gameId": "lag",
+    "name": "LAG",
+    "tag": "LAG"
+  },
+  {
+    "gameId": "betm",
+    "name": "BET-M",
+    "tag": "BET-M"
+  },
+  {
+    "gameId": "thehuns",
+    "name": "The Huns",
+    "tag": "The Huns"
+  },
+  {
+    "gameId": "genone",
+    "name": "GenOne",
+    "tag": "GenOne"
+  },
+  {
+    "gameId": "butterfly",
+    "name": "Butterfly",
+    "tag": "Butterfly"
+  },
+  {
+    "gameId": "exrustec",
+    "name": "ex-RUSTEC",
+    "tag": "ex-RUSTEC"
+  },
+  {
+    "gameId": "pcific",
+    "name": "PCIFIC",
+    "tag": "PCIFIC"
+  },
+  {
+    "gameId": "justplayers",
+    "name": "Just Players",
+    "tag": "Just Players"
+  },
+  {
+    "gameId": "depo",
+    "name": "DEPO",
+    "tag": "DEPO"
+  },
+  {
+    "gameId": "exence",
+    "name": "ex-ENCE",
+    "tag": "ex-ENCE"
+  },
+  {
+    "gameId": "runeeaters",
+    "name": "Rune Eaters",
+    "tag": "Rune Eaters"
+  },
+  {
+    "gameId": "turmadopagode",
+    "name": "Turma do Pagode",
+    "tag": "Turma do Pagode"
+  },
+  {
+    "gameId": "state",
+    "name": "STATE",
+    "tag": "STATE"
+  },
+  {
+    "gameId": "havu",
+    "name": "HAVU",
+    "tag": "HAVU"
+  },
+  {
+    "gameId": "sparta",
+    "name": "SPARTA",
+    "tag": "SPARTA"
+  },
+  {
+    "gameId": "rareatom",
+    "name": "Rare Atom",
+    "tag": "Rare Atom"
+  },
+  {
+    "gameId": "marsborne",
+    "name": "Marsborne",
+    "tag": "Marsborne"
+  },
+  {
+    "gameId": "illyrians",
+    "name": "Illyrians",
+    "tag": "Illyrians"
+  },
+  {
+    "gameId": "abyssal",
+    "name": "Abyssal",
+    "tag": "Abyssal"
+  },
+  {
+    "gameId": "balkanoutlaws",
+    "name": "Balkan Outlaws",
+    "tag": "Balkan Outlaws"
+  }
+]
