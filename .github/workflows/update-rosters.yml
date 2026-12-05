@@ -57,6 +57,22 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rosters.json
-          git commit -m "Update CS2 rosters"
-          git push
+          cp rosters.json "$RUNNER_TEMP/rosters-generated.json"
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            cp "$RUNNER_TEMP/rosters-generated.json" rosters.json
+            if git diff --quiet -- rosters.json; then
+              echo "The latest roster data is already published."
+              exit 0
+            fi
+            git add rosters.json
+            git commit -m "Update CS2 rosters"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "Roster data published successfully."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying with the latest remote branch."
+          done
+          echo "Could not publish roster data after 3 attempts."
+          exit 1
