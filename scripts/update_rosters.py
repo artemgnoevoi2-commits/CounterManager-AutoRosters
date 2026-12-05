@@ -161,12 +161,12 @@ def main() -> int:
                 if str(p.get("role") or "").strip().lower() == "coach"
             ]
 
-            # The game accepts exactly five players per team. Never publish
-            # partial or ambiguous lineups over a previously valid roster.
+            # CounterManager supports 4-player teams: the user must sign
+            # the fifth player before starting a match. Keep the real roster size.
             nicknames = [p["nick"].casefold() for p in players]
-            if len(players) != 5 or len(set(nicknames)) != 5:
+            if len(players) not in (4, 5) or len(set(nicknames)) != len(players):
                 skipped.append(
-                    f"{game_id}: ожидалось 5 активных игроков, получено {len(players)}"
+                    f"{game_id}: ожидалось 4 или 5 активных игроков, получено {len(players)}"
                 )
                 continue
 
