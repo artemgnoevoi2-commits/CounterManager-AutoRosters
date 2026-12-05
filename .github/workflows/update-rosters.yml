@@ -9,10 +9,8 @@ on:
       - "team_map.json"
       - ".github/workflows/update-rosters.yml"
   schedule:
-    # 00:00 in Tallinn during summer time (UTC+3)
+    # 00:00 Moscow time (UTC+3, no seasonal clock changes)
     - cron: "0 21 * * *"
-    # 00:00 in Tallinn during winter time (UTC+2)
-    - cron: "0 22 * * *"
 
 permissions:
   contents: write
@@ -25,11 +23,11 @@ jobs:
   update-rosters:
     runs-on: ubuntu-latest
     steps:
-      - name: Check whether this is Tallinn midnight
+      - name: Check whether this is Moscow midnight
         id: schedule-check
         run: |
-          HOUR=$(TZ=Europe/Tallinn date +%H)
-          echo "Tallinn local hour: $HOUR"
+          HOUR=$(TZ=Europe/Moscow date +%H)
+          echo "Moscow local hour: $HOUR"
           if [ "$HOUR" = "00" ]; then
             echo "run_update=true" >> "$GITHUB_OUTPUT"
           else
