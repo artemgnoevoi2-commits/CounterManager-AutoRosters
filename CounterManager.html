@@ -9316,7 +9316,7 @@ async function playerTerminate(src, idx) {
         action = '<div class="mk-lock">🔒 ' + escHtml(x.lock) + '</div><button class="mk-buy" disabled>КУПИТЬ · ' + fmtUsd(x.price) + '</button>';
       } else {
         action = '<button class="mk-buy" onclick="mkBuyStart()">КУПИТЬ · ' + fmtUsd(mkPrice(x)) + '</button>' + (x.teamId ? '<button class="mk-buy" style="background:#1f3a55;margin-top:8px;" onclick="mkNegotiate()">🤝 ПЕРЕГОВОРЫ О ЦЕНЕ</button>' : '') +
-          '<div class="mk-cash">В кассе ' + fmtUsd(c.money) + '. Игрок заменит одного из ваших — его купят за ' + Math.round(MK_SELL_RATE * 100) + '% рыночной цены.</div>';
+          '<div class="mk-cash">В кассе ' + fmtUsd(c.money) + '. ' + (c.players.length < 5 ? 'Это будет пятый игрок: полная цена спишется из кассы, продавать своего игрока не нужно.' : 'Игрок заменит одного из ваших — его купят за ' + Math.round(MK_SELL_RATE * 100) + '% рыночной цены.') + '</div>';
       }
       document.getElementById('mk-box').innerHTML =
         '<div class="ts-grab"></div>' +
