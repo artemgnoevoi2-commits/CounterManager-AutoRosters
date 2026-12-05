@@ -10063,7 +10063,8 @@ async function playerTerminate(src, idx) {
       }
       if (!cells) cells = M.descend(ft, start[0], start[1]);
       let pts = cells.map(c => [(c[0] + 0.5) / M.gw, (c[1] + 0.5) / M.gh]);
-      // лёгкое уплотнение сегментов (без сглаживания через стены) — движение выглядит плавнее      if (pts.length >= 2) {
+      // лёгкое уплотнение сегментов (без сглаживания через стены) — движение выглядит плавнее
+      if (pts.length >= 2) {
         const dense = [pts[0]];
         for (let i = 1; i < pts.length; i++) {
           const a = pts[i - 1], b = pts[i];
