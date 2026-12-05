@@ -5319,6 +5319,10 @@ setInterval(cmRefreshProfessionalRosters, CM_ROSTER_POLL_MS);
     // «Симулировать»: мгновенный результат, как раньше
     function simulateNextMatch() {
       if (!careerData || matchInProgress) return;
+      if (careerData.players && careerData.players.length < 5) {
+        alert('В составе только ' + careerData.players.length + '/5 игроков. Купите пятого игрока на трансферном рынке, прежде чем начинать матч.');
+        switchTab('market'); return;
+      }
       if (!sponsorOk()) { openSponsorModal(); return; }
       ensureLeague();
       const fx = getNextFixture();
@@ -7072,14 +7076,20 @@ setInterval(cmRefreshProfessionalRosters, CM_ROSTER_POLL_MS);
         closeStaffHire();
         return;
       }
-      // Контракт без подписного бонуса — только ЗП (списывается помесячно в экономике)
+      // Signing fee: half a month's salary is paid immediately; weekly salary continues.
+      var signingFee = Math.round(offer * 0.5 / 500) * 500;
+      if ((c.money || 0) < signingFee) {
+        alert(currentLang === 'en' ? 'Not enough cash for signing fee: $' + signingFee.toLocaleString() : 'Не хватает денег на подписной бонус: $' + signingFee.toLocaleString() + '.');
+        return;
+      }
+      c.money -= signingFee;
       c.staff = c.staff || {};
       c.staff[k] = 1;
       c.staffNames = c.staffNames || {};
       c.staffNames[k] = cand.name;
       c.staffMeta = c.staffMeta || {};
       c.staffMeta[k] = { name: cand.name, skill: cand.skill, salary: offer, trait: cand.trait };
-      pushInbox('🧑‍💼', STAFF[k].n + ': нанят ' + cand.name + ' (skill ' + cand.skill + ', ЗП $' + offer.toLocaleString() + '/мес). Без бонуса.');
+      pushInbox('🧑‍💼', STAFF[k].n + ': нанят ' + cand.name + ' (skill ' + cand.skill + ', ЗП $' + offer.toLocaleString() + '/мес). Подписной бонус −$' + signingFee.toLocaleString() + '.');
       saveCareer(); updateMoneyUI(); renderStaff();
       closeStaffHire();
     }
@@ -9391,16 +9401,26 @@ async function playerTerminate(src, idx) {
       const x = mk.cur, c = careerData;
       if (!x || x.lock) return;
       ensureExtras();
+      const fullPrice = mkPrice(x);
+      if (c.players.length < 5) {
+        const ok = c.money >= fullPrice;
+        document.getElementById('mk-box').innerHTML =
+          '<div class="ts-grab"></div><div class="ts-head"><div><div class="ts-name">Подписание пятого игрока</div><div class="ts-sub">' + escHtml(x.nick) + ' · ' + fmtUsd(fullPrice) + '</div></div><div class="ts-x" onclick="mkClose()">✕</div></div>' +
+          '<div style="padding:12px;color:#c9d1d9;font-size:13px;">Игрок присоединится без продажи кого-либо из основы. После покупки будет ' + (c.players.length + 1) + '/5 игроков.</div>' +
+          '<div class="mk-act"><button class="mk-buy" ' + (ok ? 'onclick="mkBuyDo(-1)"' : 'disabled') + '>КУПИТЬ ЗА ' + fmtUsd(fullPrice) + '</button>' +
+          (ok ? '' : '<div class="rs-note">Недостаточно денег</div>') +
+          '<button class="sec" onclick="mkPlayer(' + mk.list.indexOf(x) + ')">НАЗАД</button></div>';
+        return;
+      }
       const rows = c.players.map((p, j) => {
-        const s = mkSellInfo(p), net = mkPrice(x) - s.sell, ok = c.money >= net;
-        return '<div class="mk-rep ' + (ok ? '' : 'dis') + '" ' + (ok ? 'onclick="mkBuyDo(' + j + ')"' : '') + '><div>' +
+        const si = mkSellInfo(p), net = fullPrice - si.sell, canPay = c.money >= net;
+        return '<div class="mk-rep ' + (canPay ? '' : 'dis') + '" ' + (canPay ? 'onclick="mkBuyDo(' + j + ')"' : '') + '><div>' +
           '<div style="font-weight:600;color:#e6edf3;">' + (countryFlags[pCountry(p)] || '') + ' ' + escHtml(p.nick) + ' <span style="color:#3B9AE1;font-size:13px;">' + calcPlayerRating(p) + '</span></div>' +
-          '<div style="font-size:12px;color:#8b9bb4;">' + escHtml(p.role || '') + ' · ' + ageStr(s.age) + ' · продажа ' + fmtUsd(s.sell) + '</div></div>' +
-          '<div class="mo"><b style="color:' + (ok ? '#f0c14b' : '#ff6b7a') + ';">' + (net >= 0 ? '−' : '+') + fmtUsd(Math.abs(net)) + '</b><div style="font-size:11px;color:#5a6a7e;">' + (ok ? 'итого' : 'не хватает денег') + '</div></div></div>';
+          '<div style="font-size:12px;color:#8b9bb4;">' + escHtml(p.role || '') + ' · ' + ageStr(si.age) + ' · продажа ' + fmtUsd(si.sell) + '</div></div>' +
+          '<div class="mo"><b style="color:' + (canPay ? '#f0c14b' : '#ff6b7a') + ';">' + (net >= 0 ? '−' : '+') + fmtUsd(Math.abs(net)) + '</b><div style="font-size:11px;color:#5a6a7e;">' + (canPay ? 'итого' : 'не хватает денег') + '</div></div></div>';
       }).join('');
       document.getElementById('mk-box').innerHTML =
-        '<div class="ts-grab"></div>' +
-        '<div class="ts-head"><div><div class="ts-name">Кого заменить?</div><div class="ts-sub">' + escHtml(x.nick) + ' · ' + fmtUsd(mkPrice(x)) + ' · в кассе ' + fmtUsd(c.money) + '</div></div><div class="ts-x" onclick="mkClose()">✕</div></div>' +
+        '<div class="ts-grab"></div><div class="ts-head"><div><div class="ts-name">Кого заменить?</div><div class="ts-sub">' + escHtml(x.nick) + ' · ' + fmtUsd(fullPrice) + ' · в кассе ' + fmtUsd(c.money) + '</div></div><div class="ts-x" onclick="mkClose()">✕</div></div>' +
         rows + '<div class="mk-act"><button class="sec" onclick="mkPlayer(' + mk.list.indexOf(x) + ')">НАЗАД</button></div>';
     }
 
@@ -9409,69 +9429,58 @@ async function playerTerminate(src, idx) {
       const x = mk.cur, c = careerData;
       if (!x || x.lock) return;
       ensureExtras(); applyTransfers();
-      const out = c.players[j];
-      if (!out) return;
-      const s = mkSellInfo(out), net = mkPrice(x) - s.sell;
-      if (c.money < net) return;
+      const addingFifth = j === -1;
+      if (addingFifth && c.players.length >= 5) return;
+      if (!addingFifth && (j < 0 || !c.players[j])) return;
+      const out = addingFifth ? null : c.players[j], sale = out ? mkSellInfo(out) : null;
+      const net = mkPrice(x) - (sale ? sale.sell : 0);
+      if (c.money < net) { alert('Недостаточно денег для трансфера'); return; }
       const season = (c.world && c.world.season) || 1;
       const team = x.teamId ? teamsDatabase.find(t => t.id === x.teamId) : null;
-      // ищем по нику — object identity ломается после applyTransfers
-      let idx = -1;
-      if (team) idx = team.players.findIndex(p => p && p.nick === x.nick);
-      else idx = freeAgents.findIndex(p => p && p.nick === x.nick);
+      const idx = team ? team.players.findIndex(p => p && p.nick === x.nick) : freeAgents.findIndex(p => p && p.nick === x.nick);
       if (idx < 0) return;
-
       const bought = JSON.parse(JSON.stringify(team ? team.players[idx] : freeAgents[idx]));
-      bought.age = x.age; delete bought.ageS;
-      bought.country = bought.country || x.country;
-      bought.potential = x.pot;
+      bought.age = x.age; delete bought.ageS; bought.country = bought.country || x.country; bought.potential = x.pot;
       bought.contract = (function(){
         const sal = mkContractAsk(x.rating, x.age, x.form), yr = mkPrefYears(x.nick, x.age);
-        return { salary: sal, years: yr, signedSeason: (careerData.world && careerData.world.season) || 1,
-          extensionsUsed: 0, listed: null, listPrice: 0,
+        return { salary: sal, years: yr, signedSeason: season, extensionsUsed: 0, listed: null, listPrice: 0,
           releaseClause: Math.max(500, Math.round(sal * yr * 0.55 / 50) * 50) };
       })();
-      const gone = JSON.parse(JSON.stringify(out));
-      gone.age = s.age; gone.ageS = season;
-      gone.potential = potentialOf(out);
-      try { lifeAlumni(out, 'заменён при трансфере'); } catch (e) { }
-
       if (team) {
-        team.players[idx] = gone;
-        // гарантия: у продавца всегда 5 игроков в основе
-        while (team.players.length < 5 && freeAgents.length) {
-          team.players.push(JSON.parse(JSON.stringify(freeAgents.shift())));
+        if (addingFifth) team.players.splice(idx, 1);
+        else {
+          const gone = JSON.parse(JSON.stringify(out));
+          gone.age = sale.age; gone.ageS = season; gone.potential = potentialOf(out);
+          try { lifeAlumni(out, 'заменён при трансфере'); } catch (e) {}
+          team.players[idx] = gone;
         }
-        if (team.players.length > 5) team.players = team.players.slice(0, 5);
-      } else {
+      } else if (addingFifth) freeAgents.splice(idx, 1);
+      else {
+        const gone = JSON.parse(JSON.stringify(out));
+        gone.age = sale.age; gone.ageS = season; gone.potential = potentialOf(out);
+        try { lifeAlumni(out, 'заменён при трансфере'); } catch (e) {}
         freeAgents[idx] = gone;
       }
-      c.players[j] = bought;
-      if (c.players.length < 5) {
-        // не должно случаться, но подстраховка
-        while (c.players.length < 5 && (c.bench || []).length) c.players.push(c.bench.shift());
-      }
+      if (addingFifth) c.players.push(bought); else c.players[j] = bought;
       c.money -= net;
-
       c.tr = c.tr || { rosters: {}, fa: null };
       if (team) c.tr.rosters[team.id] = JSON.parse(JSON.stringify(team.players));
       else c.tr.fa = JSON.parse(JSON.stringify(freeAgents));
-
       ensureExtras();
-      pushInbox('💸', 'Трансфер: ' + bought.nick + ' (' + x.rating + ') куплен за ' + fmtUsd(mkPrice(x)) + (x.tier ? ' у ' + x.team : ' как свободный агент') +
-        '. ' + out.nick + ' продан за ' + fmtUsd(s.sell) + '.');
+      pushInbox('💸', addingFifth
+        ? 'Трансфер: ' + bought.nick + ' подписан пятым игроком за ' + fmtUsd(mkPrice(x)) + '. В составе теперь ' + c.players.length + '/5.'
+        : 'Трансфер: ' + bought.nick + ' (' + x.rating + ') куплен за ' + fmtUsd(mkPrice(x)) + (x.tier ? ' у ' + x.team : ' как свободный агент') + '. ' + out.nick + ' продан за ' + fmtUsd(sale.sell) + '.');
       saveCareer(); updateMoneyUI();
-      try { renderCareerRoster(); renderHome(); renderInbox(); } catch (e) { }
-      try { showSignAnnouncement(bought, x.tier ? x.team : 'Свободный агент', mkPrice(x), bought.contract.years, bought.contract.salary); } catch (e) { }
+      try { renderCareerRoster(); renderHome(); renderInbox(); } catch (e) {}
+      try { showSignAnnouncement(bought, x.teamId ? x.team : 'Свободный агент', mkPrice(x), bought.contract.years, bought.contract.salary); } catch (e) {}
       document.getElementById('mk-box').innerHTML =
         '<div class="ts-grab"></div><div style="text-align:center;padding:18px 6px 6px;">' +
         '<div style="font-size:42px;">✅</div><div style="font-size:18px;font-weight:700;color:#e6edf3;margin:6px 0;">' + escHtml(bought.nick) + ' в команде</div>' +
-        '<div style="font-size:13px;color:#8b9bb4;line-height:1.5;">Заплачено ' + fmtUsd(mkPrice(x)) + ', за ' + escHtml(out.nick) + ' получено ' + fmtUsd(s.sell) + '.<br>Итого: ' + (net >= 0 ? '−' : '+') + fmtUsd(Math.abs(net)) + '. В кассе ' + fmtUsd(c.money) + '.</div></div>' +
+        '<div style="font-size:13px;color:#8b9bb4;line-height:1.5;">Потрачено ' + fmtUsd(net) + (addingFifth ? '. Продажа игрока не потребовалась.' : ', за ' + escHtml(out.nick) + ' получено ' + fmtUsd(sale.sell)) + '. Остаток: ' + fmtUsd(c.money) + '.</div></div>' +
         '<div class="mk-act"><button class="pri" onclick="mkClose();mkUpdate()">ОК</button></div>';
     }
 
 
-    // ============================================================
     // ГЛАВНЫЙ ЭКРАН: последняя карьера
     // ============================================================
     const MD_COLORS = ['#c0392b', '#27ae60', '#2980b9', '#8e44ad', '#d68910', '#16a085', '#c2185b', '#546e7a'];
@@ -11266,8 +11275,12 @@ function aiBuyType(m, r, streak) {
     function lineupAutoClick() { lineupAuto(); lineupSel = -1; try { renderCareerRoster(); } catch (e) { } lineupDraw(); }
     function lineupGo() { const ov = document.getElementById('lineup-ov'); if (ov) ov.remove(); lineupOk = true; const n = window._lineupNext; window._lineupNext = null; if (n) n(); }
     function startLiveMatch() {
-      if (careerData && !sponsorOk()) { openSponsorModal(); return; }
       if (!careerData || matchInProgress) return;
+      if (careerData.players && careerData.players.length < 5) {
+        alert('В составе только ' + careerData.players.length + '/5 игроков. Купите пятого игрока на трансферном рынке, прежде чем начинать матч.');
+        switchTab('market'); return;
+      }
+      if (careerData && !sponsorOk()) { openSponsorModal(); return; }
       ensureLeague();
       const fx = getNextFixture();
       if (!fx) return;
