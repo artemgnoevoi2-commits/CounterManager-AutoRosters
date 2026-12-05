@@ -4851,9 +4851,10 @@ function cmApplyRosterFeed(feed) {
   Object.keys(feed.teams).forEach(id => {
     const row = feed.teams[id];
     const team = teamsDatabase.find(t => t.id === id);
-    if (!team || !row || !Array.isArray(row.players) || row.players.length !== 5) return;
+    // Four-player teams are valid; the fifth player is signed by the user before a match.
+    if (!team || !row || !Array.isArray(row.players) || ![4, 5].includes(row.players.length)) return;
     const names = row.players.map(p => String(p && p.nick || '').trim().toLowerCase());
-    if (names.some(n => !n) || new Set(names).size !== 5) return;
+    if (names.some(n => !n) || new Set(names).size !== names.length) return;
     const oldByNick = new Map((team.players || []).map(p => [String(p.nick).toLowerCase(), p]));
     const players = row.players.map(p => cmMakePlayer(p, oldByNick.get(String(p.nick).toLowerCase()), team));
     team.players = players;
