@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T21:43:09Z",
+  "updatedAt": "2026-12-06T21:43:21Z",
   "source": "Cito API",
   "teams": {
     "furia": {
@@ -747,13 +747,13 @@
           "role": "rifler"
         },
         {
-          "nick": "jackasmo",
-          "realName": "Nikita Skyba",
+          "nick": "fEAR",
+          "realName": "Rodion Smyk",
           "role": "support"
         },
         {
-          "nick": "fEAR",
-          "realName": "Rodion Smyk",
+          "nick": "jackasmo",
+          "realName": "Nikita Skyba",
           "role": "support"
         }
       ],
@@ -1488,6 +1488,11 @@
           "role": "AWPer"
         },
         {
+          "nick": "L1haNg",
+          "realName": "Yihang Li",
+          "role": "entry"
+        },
+        {
           "nick": "Zero",
           "realName": "Su Jingshen",
           "role": "entry"
@@ -1501,11 +1506,6 @@
           "nick": "Mercury",
           "realName": "Jingxiang Wang",
           "role": "rifler"
-        },
-        {
-          "nick": "L1haNg",
-          "realName": "Yihang Li",
-          "role": "entry"
         }
       ],
       "coach": {
