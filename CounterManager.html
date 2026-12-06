@@ -1562,6 +1562,9 @@
           <div id="market-box"></div>
         </div>
 
+        <!-- Статистика игроков -->
+        <div class="career-tab" id="tab-stats" style="display:none;"><div id="stats-box"></div></div>
+
         <!-- Клуб -->
         <div class="career-tab" id="tab-club" style="display:none;">
           <div style="background:#161920;border:1px solid #2c323f;border-radius:12px;padding:16px;margin-bottom:12px;">
@@ -1611,6 +1614,7 @@
         <div style="font-size:16px;">🛒</div>
         <div style="font-size:9px;color:#8b9bb4;">Рынок</div>
       </div>
+      <div class="nav-item" onclick="switchTab('stats')" style="flex:1;text-align:center;padding:6px 0;cursor:pointer;"><div style="font-size:16px;">📊</div><div style="font-size:9px;color:#8b9bb4;">Статы</div></div>
       <div class="nav-item" onclick="switchTab('profile')" style="flex:1;text-align:center;padding:6px 0;cursor:pointer;">
         <div style="font-size:16px;">👤</div>
         <div style="font-size:9px;color:#8b9bb4;">Профиль</div>
@@ -3998,20 +4002,49 @@
 
     function switchTab(tab) {
       document.querySelectorAll('.career-tab').forEach(el => el.style.display = 'none');
-      const map = { home: 'tab-home', roster: 'tab-roster', world: 'tab-world', market: 'tab-market', club: 'tab-club', profile: 'tab-profile' };
+      const map = { home: 'tab-home', roster: 'tab-roster', world: 'tab-world', market: 'tab-market', stats: 'tab-stats', club: 'tab-club', profile: 'tab-profile' };
       const el = document.getElementById(map[tab]);
       if (el) el.style.display = 'block';
       // подсветка нижнего меню
       try {
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        const navMap = { home: 0, roster: 1, world: 2, market: 3, profile: 4, club: 5 };
+        const navMap = { home: 0, roster: 1, world: 2, market: 3, stats: 4, profile: 5, club: 6 };
         const items = document.querySelectorAll('.nav-item');
         if (items[navMap[tab] != null ? navMap[tab] : 0]) items[navMap[tab] != null ? navMap[tab] : 0].classList.add('active');
       } catch (e) {}
       if (tab === 'market' && careerData) renderMarket();
+      if (tab === 'stats' && careerData) renderStatsTab();
       if (tab === 'club' && careerData) renderClubTab();
       if (tab === 'profile' && careerData) renderProfile();
       if (tab === 'roster' && careerData) { renderCareerRoster(); if (rosterSubTab === 'train') renderTraining(); else if (rosterSubTab === 'academy') renderAcademy(); }
+    }
+
+    // ----- СТАТИСТИКА ИГРОКОВ ЗА ТЕКУЩИЙ СЕЗОН -----
+    let careerStatsSort = 'rating';
+    function statsSortBy(key) { careerStatsSort = key; renderStatsTab(); }
+    function renderStatsTab() {
+      const box = document.getElementById('stats-box'), c = careerData;
+      if (!box || !c) return;
+      try { ensureLeague(); } catch (e) {}
+      const L = c.league || {}, W = c.world || {}, leagueStats = (L.pst && L.pst[W.myId]) || {}, seasonStats = c.seasonStats || {};
+      const playersByNick = {};
+      (c.players || []).concat(c.bench || []).forEach(p => { if (p && p.nick) playersByNick[p.nick] = p; });
+      const names = new Set(Object.keys(playersByNick).concat(Object.keys(seasonStats)));
+      const rows = Array.from(names).map(nick => {
+        const p = playersByNick[nick] || { nick }, a = seasonStats[nick] || {}, q = leagueStats[nick] || {};
+        const m = a.m || q.m || 0, k = a.k != null ? a.k : (q.k || 0), d = a.d != null ? a.d : (q.d || 0);
+        return { nick, role: p.role || '', m, k, d, kd: d > 0 ? k / d : k, avgRating: m && a.rtg != null ? a.rtg / m : 0, mvp: a.mvp || 0, cl: a.cl || 0 };
+      });
+      const sorters = { rating:(a,b)=>b.avgRating-a.avgRating||b.kd-a.kd, kills:(a,b)=>b.k-a.k||b.kd-a.kd, kd:(a,b)=>b.kd-a.kd||b.k-a.k, mvp:(a,b)=>b.mvp-a.mvp||b.avgRating-a.avgRating, matches:(a,b)=>b.m-a.m||b.k-a.k };
+      rows.sort(sorters[careerStatsSort] || sorters.rating);
+      const totalKills=rows.reduce((v,p)=>v+p.k,0), totalMvp=rows.reduce((v,p)=>v+p.mvp,0);
+      const tr=(ru,en)=>currentLang==='en'?en:ru;
+      const button=(key,ru,en)=>'<button data-sort="'+key+'" onclick="statsSortBy(this.dataset.sort)" style="border:1px solid '+(careerStatsSort===key?'#F7941D':'#2c323f')+';background:'+(careerStatsSort===key?'rgba(247,148,29,.16)':'#161920')+';color:'+(careerStatsSort===key?'#F7941D':'#8b9bb4')+';border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700;">'+tr(ru,en)+'</button>';
+      const cards=rows.map((p,i)=>{
+        const rating=p.avgRating?p.avgRating.toFixed(2):'—', kd=p.m?p.kd.toFixed(2):'—', kdColor=!p.m?'#8b9bb4':p.kd>=1?'#2ecc71':'#ff6b7a';
+        return '<div class="rs-pl" style="display:block;cursor:default;margin-bottom:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div style="min-width:0;"><b style="color:#e6edf3;">'+(i+1)+'. '+escHtml(p.nick)+'</b><div style="font-size:11px;color:#8b9bb4;margin-top:3px;">'+escHtml(p.role||tr('Игрок','Player'))+' · '+p.m+' '+tr('матч.','matches')+'</div></div><div style="text-align:right;flex:none;"><b style="font-size:17px;color:#F7941D;">'+rating+'</b><div style="font-size:9px;color:#8b9bb4;">'+tr('СР. РЕЙТИНГ','AVG RATING')+'</div></div></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px;"><div><b>'+p.k+'</b><small style="display:block;color:#8b9bb4;font-size:9px;">K</small></div><div><b>'+p.d+'</b><small style="display:block;color:#8b9bb4;font-size:9px;">D</small></div><div><b style="color:'+kdColor+';">'+kd+'</b><small style="display:block;color:#8b9bb4;font-size:9px;">K/D</small></div><div><b>'+p.mvp+'</b><small style="display:block;color:#8b9bb4;font-size:9px;">MVP</small></div><div><b>'+p.cl+'</b><small style="display:block;color:#8b9bb4;font-size:9px;">'+tr('КЛАТЧИ','CLUTCH')+'</small></div></div></div>';
+      }).join('');
+      box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px;"><div style="font-size:18px;font-weight:800;">'+tr('СТАТИСТИКА ИГРОКОВ','PLAYER STATISTICS')+'</div><div style="font-size:11px;color:#8b9bb4;">'+tr('Сезон ','Season ')+(W.season||1)+'</div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;"><div style="background:#161920;border:1px solid #2c323f;border-radius:10px;padding:11px;"><small style="display:block;color:#8b9bb4;font-size:9px;">'+tr('ИГРОКОВ','PLAYERS')+'</small><b style="font-size:20px;">'+rows.length+'</b></div><div style="background:#161920;border:1px solid #2c323f;border-radius:10px;padding:11px;"><small style="display:block;color:#8b9bb4;font-size:9px;">'+tr('УБИЙСТВ','KILLS')+'</small><b style="font-size:20px;">'+totalKills+'</b></div><div style="background:#161920;border:1px solid #2c323f;border-radius:10px;padding:11px;"><small style="display:block;color:#8b9bb4;font-size:9px;">MVP</small><b style="font-size:20px;">'+totalMvp+'</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">'+button('rating','Рейтинг','Rating')+button('kills','Убийства','Kills')+button('kd','K/D','K/D')+button('mvp','MVP','MVP')+button('matches','Матчи','Matches')+'</div>'+(rows.length?cards:'<div style="text-align:center;padding:28px 12px;color:#8b9bb4;background:#161920;border:1px solid #2c323f;border-radius:12px;">'+tr('Статистика появится после первых матчей.','Statistics will appear after the first matches.')+'</div>')+'<div style="font-size:11px;color:#8b9bb4;padding:8px 2px;">'+tr('Рейтинг, MVP и клатчи считаются по сыгранным матчам сезона.','Rating, MVP and clutches are calculated from matches played this season.')+'</div>';
     }
 
     // Флаги стран (emoji)
