@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T21:43:21Z",
+  "updatedAt": "2026-12-07T21:54:41Z",
   "source": "Cito API",
   "teams": {
     "furia": {
@@ -992,6 +992,11 @@
     "ww": {
       "players": [
         {
+          "nick": "tried",
+          "realName": "Gleb Kholmogorov",
+          "role": "AWPer"
+        },
+        {
           "nick": "Ryujin",
           "realName": "Boris Kim",
           "role": "entry"
@@ -1000,11 +1005,6 @@
           "nick": "kelieN",
           "realName": "Vladimir Boldyrev",
           "role": "entry"
-        },
-        {
-          "nick": "enzero",
-          "realName": "Ermek Kartanbaev",
-          "role": "rifler"
         },
         {
           "nick": "m3wsu",
@@ -1474,11 +1474,7 @@
           "realName": "Jeorge  Endicott",
           "role": "support"
         }
-      ],
-      "coach": {
-        "nick": "daps",
-        "realName": "Damian Steele"
-      }
+      ]
     },
     "tyloo": {
       "players": [
