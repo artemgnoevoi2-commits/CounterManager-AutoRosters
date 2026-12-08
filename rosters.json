@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T21:54:41Z",
+  "updatedAt": "2026-12-08T21:52:51Z",
   "source": "Cito API",
   "teams": {
     "furia": {
@@ -1177,11 +1177,7 @@
           "realName": "Bebu Aadil",
           "role": "support"
         }
-      ],
-      "coach": {
-        "nick": "mithR",
-        "realName": "Torbjørn Nyborg"
-      }
+      ]
     },
     "wildcard": {
       "players": [
