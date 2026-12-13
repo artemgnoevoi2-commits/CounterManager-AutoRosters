@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T21:52:51Z",
+  "updatedAt": "2026-12-13T21:58:16Z",
   "source": "Cito API",
   "teams": {
     "furia": {
@@ -2174,11 +2174,6 @@
           "role": "AWPer"
         },
         {
-          "nick": "ADRON",
-          "realName": "Roberto Paun",
-          "role": "rifler"
-        },
-        {
           "nick": "mhN1",
           "realName": "Mihnea Gheață",
           "role": "rifler"
@@ -2186,6 +2181,11 @@
         {
           "nick": "zewts",
           "realName": "Gabriel-Cosmin Letcanu",
+          "role": "rifler"
+        },
+        {
+          "nick": "ERSIN",
+          "realName": "Ersin Chiriac",
           "role": "rifler"
         }
       ],
@@ -2566,11 +2566,6 @@
           "nick": "p3kko",
           "realName": "Pekko Korkalainen",
           "role": "rifler"
-        },
-        {
-          "nick": "uli",
-          "realName": "Samu Leirilaakso",
-          "role": "support"
         }
       ],
       "coach": {
@@ -2723,18 +2718,7 @@
       "players": []
     },
     "color": {
-      "players": [
-        {
-          "nick": "cronuss",
-          "realName": "Kirill Savin",
-          "role": "entry"
-        },
-        {
-          "nick": "oz1k",
-          "realName": "Alexandr Sevastyanov",
-          "role": "rifler"
-        }
-      ]
+      "players": []
     },
     "upgrade": {
       "players": []
