@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T20:42:17Z",
+  "updatedAt": "2026-12-15T20:42:37Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -2578,30 +2578,33 @@
     "havu": {
       "players": [
         {
-          "nick": "ottob",
-          "realName": "Otto Virtanen",
-          "role": "AWPer"
-        },
-        {
-          "nick": "8Juho8",
-          "realName": "Juho Kankaanpää",
-          "role": "entry"
-        },
-        {
           "nick": "Alxc",
           "realName": "Aleksi Lähevirta",
-          "role": "entry"
+          "role": "Rifler"
         },
         {
           "nick": "p3kko",
           "realName": "Pekko Korkalainen",
-          "role": "rifler"
+          "role": "Rifler"
+        },
+        {
+          "nick": "ottob",
+          "realName": "Otto Virtanen",
+          "role": "Rifler"
+        },
+        {
+          "nick": "8Juho8",
+          "realName": "Juho Kankaanpää",
+          "role": "Rifler"
         }
       ],
       "coach": {
         "nick": "peku",
         "realName": "Petteri Jaakkola"
-      }
+      },
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "marsborne": {
       "players": [
@@ -2697,53 +2700,94 @@
     "sashi": {
       "players": [
         {
-          "nick": "acoR",
-          "realName": "Frederik Gyldstrand",
-          "role": "AWPer"
-        },
-        {
-          "nick": "Zyphon",
-          "realName": "Rasmus Nordfoss",
-          "role": "entry"
+          "nick": "Anlelele",
+          "realName": "—",
+          "role": "Rifler"
         }
       ],
       "coach": {
         "nick": "HUNDEN",
         "realName": "Nicolai Petersen"
-      }
+      },
+      "bench": [
+        {
+          "nick": "Cabbi",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "Zyphon",
+          "realName": "Rasmus Nordfoss",
+          "role": "Rifler"
+        },
+        {
+          "nick": "Beccie",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "acoR",
+          "realName": "Frederik Gyldstrand",
+          "role": "AWPer"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "brute": {
       "players": [
         {
-          "nick": "nbqq",
-          "realName": "Vít Pohlot",
-          "role": "rifler"
-        },
-        {
           "nick": "ZEDKO",
           "realName": "Jindřich Chyba",
-          "role": "support"
+          "role": "IGL"
+        },
+        {
+          "nick": "nbqq",
+          "realName": "Vít Pohlot",
+          "role": "Rifler"
         }
-      ]
+      ],
+      "bench": [
+        {
+          "nick": "Siko",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "realzen",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "majky",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "depo": {
       "players": [
         {
           "nick": "wetfy",
           "realName": "Amirbek Timurov",
-          "role": "AWPer"
-        },
-        {
-          "nick": "sh1seido",
-          "realName": "Axmadjon Sattarov",
-          "role": "rifler"
+          "role": "Rifler"
         },
         {
           "nick": "shoxs",
           "realName": "Shoxjahon Sultanbaev",
-          "role": "rifler"
+          "role": "Rifler"
+        },
+        {
+          "nick": "sh1seido",
+          "realName": "Axmadjon Sattarov",
+          "role": "Rifler"
         }
-      ]
+      ],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "innercircle": {
       "players": [
@@ -3367,20 +3411,29 @@
     "rareatom": {
       "players": [
         {
-          "nick": "kaze",
-          "realName": "Andrew Khong",
-          "role": "rifler"
-        },
-        {
           "nick": "Summer",
           "realName": "YuLun Cai",
-          "role": "support"
+          "role": "Rifler"
+        },
+        {
+          "nick": "kaze",
+          "realName": "Andrew Khong",
+          "role": "AWPer"
         }
       ],
       "coach": {
         "nick": "Marek",
         "realName": "Tzu-Chi Huang"
-      }
+      },
+      "bench": [
+        {
+          "nick": "chengking",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "balkanoutlaws": {
       "players": [
