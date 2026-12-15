@@ -3945,6 +3945,8 @@
         };
       }
 
+      // Фиксируем исходные реальные составы именно на момент создания этой карьеры.
+      careerData.baseRosters = cmCloneRosterSnapshot(CM_GLOBAL_ROSTER_SNAPSHOT || cmCaptureRosterSnapshot());
       // Автосохранение в выбранный слот
       careerData.slot = selectedSlot;
       if (isCreate) {
@@ -4470,6 +4472,8 @@
       if (!data) return;
       selectedSlot = num;
       careerData = data;
+      // Старые сохранения не должны подхватывать новые реальные составы.
+      if (!careerData.baseRosters) careerData.baseRosters = cmCloneRosterSnapshot(CM_BUILTIN_ROSTER_SNAPSHOT);
       careerData.slot = num;
       enterCareerHub();
     }
@@ -4925,6 +4929,7 @@ function cmApplyRosterFeedToDatabase(feed) {
   if (!applied) return false;
   CM_ROSTER_LAST_UPDATED = feed.updatedAt || new Date().toISOString();
   try { localStorage.setItem('cm_roster_last_updated', CM_ROSTER_LAST_UPDATED); } catch (e) {}
+  CM_GLOBAL_ROSTER_SNAPSHOT = cmCloneRosterSnapshot(cmCaptureRosterSnapshot());
   console.info('[Counter Manager] New-game roster snapshot synced:', applied, 'teams; feed:', CM_ROSTER_LAST_UPDATED);
   try {
     if (document.getElementById('existing-clubs-block') && document.getElementById('existing-clubs-block').classList.contains('visible')) {
@@ -8382,31 +8387,43 @@ function pushInbox(icon, text) {
 
     // ----- снимок составов, чтобы трансферы одной карьеры не «протекали» в другую -----
     let ROSTER_SNAP = null, transfersFor = null;
-    function snapRosters() {
-      if (ROSTER_SNAP) return;
-      ROSTER_SNAP = { teams: {}, benches: {}, coaches: {}, fa: JSON.stringify(freeAgents) };
+    function cmCaptureRosterSnapshot() {
+      const snapshot = { teams: {}, benches: {}, coaches: {}, fa: JSON.stringify(freeAgents) };
       teamsDatabase.forEach(t => {
-        ROSTER_SNAP.teams[t.id] = JSON.stringify(t.players || []);
-        ROSTER_SNAP.benches[t.id] = JSON.stringify(t.bench || []);
-        ROSTER_SNAP.coaches[t.id] = JSON.stringify(t.coach || null);
+        snapshot.teams[t.id] = JSON.stringify(t.players || []);
+        snapshot.benches[t.id] = JSON.stringify(t.bench || []);
+        snapshot.coaches[t.id] = JSON.stringify(t.coach || null);
       });
+      return snapshot;
     }
-    function restoreRosters() {
-      if (!ROSTER_SNAP) return;
+    function cmCloneRosterSnapshot(snapshot) {
+      return JSON.parse(JSON.stringify(snapshot || { teams: {}, benches: {}, coaches: {}, fa: '[]' }));
+    }
+    function cmRestoreRosterSnapshot(snapshot) {
+      if (!snapshot) return;
       teamsDatabase.forEach(t => {
-        t.players = JSON.parse(ROSTER_SNAP.teams[t.id] || '[]');
-        if (ROSTER_SNAP.benches) t.bench = JSON.parse(ROSTER_SNAP.benches[t.id] || '[]');
-        if (ROSTER_SNAP.coaches) t.coach = JSON.parse(ROSTER_SNAP.coaches[t.id] || 'null');
+        t.players = JSON.parse((snapshot.teams && snapshot.teams[t.id]) || '[]');
+        t.bench = JSON.parse((snapshot.benches && snapshot.benches[t.id]) || '[]');
+        t.coach = JSON.parse((snapshot.coaches && snapshot.coaches[t.id]) || 'null');
         t.substitute = (t.bench && t.bench[0]) || null;
       });
       freeAgents.length = 0;
-      JSON.parse(ROSTER_SNAP.fa).forEach(p => freeAgents.push(p));
+      JSON.parse(snapshot.fa || '[]').forEach(p => freeAgents.push(p));
+    }
+    let CM_BUILTIN_ROSTER_SNAPSHOT = cmCaptureRosterSnapshot();
+    let CM_GLOBAL_ROSTER_SNAPSHOT = cmCloneRosterSnapshot(CM_BUILTIN_ROSTER_SNAPSHOT);
+    function snapRosters() {
+      if (!ROSTER_SNAP) ROSTER_SNAP = cmCloneRosterSnapshot(CM_GLOBAL_ROSTER_SNAPSHOT || cmCaptureRosterSnapshot());
+    }
+    function restoreRosters() {
+      cmRestoreRosterSnapshot(ROSTER_SNAP || CM_GLOBAL_ROSTER_SNAPSHOT);
       transfersFor = null;
     }
     function applyTransfers() {
       if (!careerData || transfersFor === careerData) return;
       snapRosters();
-      restoreRosters();
+      // Каждая карьера использует собственный снимок составов, созданный при её старте.
+      cmRestoreRosterSnapshot(careerData.baseRosters || CM_BUILTIN_ROSTER_SNAPSHOT || ROSTER_SNAP);
       const tr = careerData.tr;
       if (tr) {
         Object.keys(tr.rosters || {}).forEach(id => {
