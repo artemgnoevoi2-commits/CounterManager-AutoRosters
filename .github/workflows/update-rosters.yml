@@ -7,6 +7,7 @@ on:
       - "scripts/update_rosters.py"
       - "team_ids.json"
       - "team_map.json"
+      - "hltv_roster_overrides.json"
       - ".github/workflows/update-rosters.yml"
   schedule:
     # 00:00 Moscow time (UTC+3, no seasonal clock changes)
