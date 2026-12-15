@@ -3940,6 +3940,7 @@
           money: calcStartMoney(selectedDifficulty, team.players),
           teamId: team.id,
           players: team.players.map(p => ({ ...p, country: knownCountry(p.nick) || p.country || team.country })),
+          bench: (team.bench || []).map(p => ({ ...p, country: knownCountry(p.nick) || p.country || team.country })),
           country: team.country
         };
       }
@@ -4172,7 +4173,7 @@
             <div class="club-info">
               <div class="club-name">${teamLogo(team)} ${team.name}</div>
             </div>
-            <div class="club-tag">${team.tag}</div>
+            <div class="club-tag">${team.tag} · ${(team.players || []).length}/5</div>
             <div class="club-rating">${rating}</div>
           `;
           container.appendChild(card);
@@ -4226,6 +4227,28 @@
           </div>
         `;
       });
+
+      for (let i = team.players.length; i < 5; i++) {
+        html += `
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #2c323f;opacity:.5;">
+            <div style="min-width:70px;font-size:12px;color:#8b9bb4;">СЛОТ ${i + 1}</div>
+            <div style="flex:1;font-size:13px;color:#8b9bb4;">Пустое место — игрок не числится в активном составе HLTV</div>
+          </div>`;
+      }
+
+      if ((team.bench || []).length) {
+        html += `<div style="margin-top:14px;font-size:12px;font-weight:800;letter-spacing:1px;color:#f0c14b;">ЗАПАС · ${team.bench.length}</div>`;
+        team.bench.forEach(p => {
+          html += `
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1f232d;">
+              <div style="min-width:70px;font-size:12px;color:#f0c14b;">BENCH</div>
+              <div style="flex:1;">
+                <div style="font-size:14px;font-weight:600;color:#e6edf3;">${escHtml(p.nick)}</div>
+                <div style="font-size:11px;color:#8b9bb4;">${escHtml(p.realName || '—')}</div>
+              </div>
+            </div>`;
+        });
+      }
 
       if (team.coach) {
         html += `
@@ -4455,6 +4478,9 @@
       saveCareer();
       careerData = null;
       restoreRosters();
+      ROSTER_SNAP = null;
+      transfersFor = null;
+      try { cmApplyPendingRosterFeed(); } catch (e) {}
       goToSelectSlot();
     }
 
@@ -4814,6 +4840,7 @@
     function prepareTeams() {
       teamsDatabase.forEach(t => {
         if (!t.tier) t.tier = 1;
+        if (!Array.isArray(t.bench)) t.bench = t.substitute ? [t.substitute] : [];
         t.logo = TEAM_LOGOS[t.id] || null;
         t.vrs = TEAM_VRS[t.id] || null;
         const rr = TEAM_ROSTERS[t.id];
@@ -4840,15 +4867,10 @@
    Replace the placeholder URL after creating the GitHub repository. */
 const CM_ROSTER_FEED_URL = 'https://raw.githubusercontent.com/artemgnoevoi2-commits/CounterManager-AutoRosters/main/rosters.json';
 const CM_ROSTER_POLL_MS = 5 * 60 * 1000;
-const CM_ROSTER_BASELINE = Object.fromEntries(teamsDatabase.map(t => [t.id, (t.players || []).map(p => String(p.nick).toLowerCase()).sort()]));
 let CM_ROSTER_LAST_UPDATED = '';
 let CM_ROSTER_REFRESH_RUNNING = false;
+let CM_PENDING_ROSTER_FEED = null;
 
-function cmSameRoster(a, expectedNames) {
-  if (!Array.isArray(a) || !Array.isArray(expectedNames)) return false;
-  const names = a.map(p => String(p && p.nick || '').toLowerCase()).sort();
-  return names.length === expectedNames.length && names.every((n, i) => n === expectedNames[i]);
-}
 function cmMakePlayer(remotePlayer, oldPlayer, team) {
   const nick = String(remotePlayer.nick || '').trim();
   const role = String(remotePlayer.role || (oldPlayer && oldPlayer.role) || 'Rifler');
@@ -4867,71 +4889,73 @@ function cmMakePlayer(remotePlayer, oldPlayer, team) {
   try { player.country = knownCountry(nick) || player.country || team.country; } catch (e) {}
   return player;
 }
-function cmPatchSavedCareer(data, rosterMap) {
-  if (!data || !data.tr || !data.tr.rosters) return false;
-  let changed = false;
-  Object.keys(rosterMap).forEach(id => {
-    const baseline = CM_ROSTER_BASELINE[id];
-    if (!baseline || !cmSameRoster(data.tr.rosters[id], baseline)) return;
-    data.tr.rosters[id] = JSON.parse(JSON.stringify(rosterMap[id].players));
-    changed = true;
-  });
-  return changed;
-}
-function cmApplyRosterFeed(feed) {
+
+function cmApplyRosterFeedToDatabase(feed) {
   if (!feed || feed.schemaVersion !== 1 || !feed.teams || typeof feed.teams !== 'object') return false;
-  const rosterMap = {};
+  let applied = 0;
   Object.keys(feed.teams).forEach(id => {
     const row = feed.teams[id];
     const team = teamsDatabase.find(t => t.id === id);
-    // Four-player teams are valid; the fifth player is signed by the user before a match.
     if (!team || !row || !Array.isArray(row.players) || row.players.length > 5) return;
-    const names = row.players.map(p => String(p && p.nick || '').trim().toLowerCase());
+    const benchRows = Array.isArray(row.bench) ? row.bench : [];
+    if (benchRows.length > 5) return;
+    const allRows = row.players.concat(benchRows);
+    const names = allRows.map(p => String(p && p.nick || '').trim().toLowerCase());
     if (names.some(n => !n) || new Set(names).size !== names.length) return;
-    const oldByNick = new Map((team.players || []).map(p => [String(p.nick).toLowerCase(), p]));
+
+    const oldPool = (team.players || []).concat(team.bench || [], team.substitute ? [team.substitute] : []);
+    const oldByNick = new Map(oldPool.map(p => [String(p.nick).toLowerCase(), p]));
     const players = row.players.map(p => cmMakePlayer(p, oldByNick.get(String(p.nick).toLowerCase()), team));
+    const bench = benchRows.map(p => cmMakePlayer(p, oldByNick.get(String(p.nick).toLowerCase()), team));
+
     team.players = players;
+    team.bench = bench;
+    team.substitute = bench[0] || null;
     team._rosterSet = true;
-    if (Array.isArray(TEAM_ROSTERS[id] && TEAM_ROSTERS[id].p)) {
-      TEAM_ROSTERS[id].p = players.map(p => ({ n: p.nick, r: p.realName || '—', role: p.role || 'Rifler' }));
-    } else {
-      TEAM_ROSTERS[id] = { p: players.map(p => ({ n: p.nick, r: p.realName || '—', role: p.role || 'Rifler' })), c: null };
-    }
-    if (row.coach && row.coach.nick) {
-      team.coach = { nick: String(row.coach.nick), realName: String(row.coach.realName || '—') };
-      TEAM_ROSTERS[id].c = { n: team.coach.nick, r: team.coach.realName };
-    }
-    rosterMap[id] = { players };
+    TEAM_ROSTERS[id] = {
+      p: players.map(p => ({ n: p.nick, r: p.realName || '—', role: p.role || 'Rifler' })),
+      b: bench.map(p => ({ n: p.nick, r: p.realName || '—', role: p.role || 'Rifler' })),
+      c: row.coach && row.coach.nick ? { n: String(row.coach.nick), r: String(row.coach.realName || '—') } : null
+    };
+    team.coach = row.coach && row.coach.nick
+      ? { nick: String(row.coach.nick), realName: String(row.coach.realName || '—') }
+      : null;
+    applied++;
   });
-  if (!Object.keys(rosterMap).length) return false;
-
-  // Update existing save slots only when their AI roster is still untouched.
-  for (let slot = 1; slot <= 3; slot++) {
-    try {
-      const saved = loadSlot(slot);
-      if (cmPatchSavedCareer(saved, rosterMap)) writeSlot(slot, saved);
-    } catch (e) {}
-  }
-  // Keep the currently open career in sync without overwriting its own transfers.
-  try {
-    if (typeof careerData !== 'undefined' && careerData && cmPatchSavedCareer(careerData, rosterMap)) {
-      if (typeof ROSTER_SNAP !== 'undefined' && ROSTER_SNAP && ROSTER_SNAP.teams) {
-        Object.keys(rosterMap).forEach(id => { ROSTER_SNAP.teams[id] = JSON.stringify(teamsDatabase.find(t => t.id === id).players); });
-      }
-      if (typeof transfersFor !== 'undefined') transfersFor = null;
-      if (typeof applyTransfers === 'function') applyTransfers();
-      if (typeof saveCareer === 'function') saveCareer();
-      try { renderCareerRoster(); renderLeagueTable(); renderHome(); } catch (e) {}
-    }
-  } catch (e) { console.warn('Roster sync: active career refresh skipped', e); }
-
+  if (!applied) return false;
   CM_ROSTER_LAST_UPDATED = feed.updatedAt || new Date().toISOString();
   try { localStorage.setItem('cm_roster_last_updated', CM_ROSTER_LAST_UPDATED); } catch (e) {}
-  console.info('[Counter Manager] Pro rosters synced:', Object.keys(rosterMap).length, 'teams; feed:', CM_ROSTER_LAST_UPDATED);
+  console.info('[Counter Manager] New-game roster snapshot synced:', applied, 'teams; feed:', CM_ROSTER_LAST_UPDATED);
+  try {
+    if (document.getElementById('existing-clubs-block') && document.getElementById('existing-clubs-block').classList.contains('visible')) {
+      renderExistingClubs();
+    }
+  } catch (e) {}
   return true;
 }
+
+function cmApplyRosterFeed(feed) {
+  if (!feed || feed.schemaVersion !== 1 || !feed.teams) return false;
+  // Never alter an already-created career or its save slot.
+  if (typeof careerData !== 'undefined' && careerData) {
+    CM_PENDING_ROSTER_FEED = feed;
+    CM_ROSTER_LAST_UPDATED = feed.updatedAt || CM_ROSTER_LAST_UPDATED;
+    console.info('[Counter Manager] Roster update queued for the next new career; current career is untouched.');
+    return true;
+  }
+  return cmApplyRosterFeedToDatabase(feed);
+}
+
+function cmApplyPendingRosterFeed() {
+  if (CM_PENDING_ROSTER_FEED && !(typeof careerData !== 'undefined' && careerData)) {
+    const feed = CM_PENDING_ROSTER_FEED;
+    CM_PENDING_ROSTER_FEED = null;
+    cmApplyRosterFeedToDatabase(feed);
+  }
+}
+
 async function cmRefreshProfessionalRosters() {
-  if (CM_ROSTER_REFRESH_RUNNING || !CM_ROSTER_FEED_URL || CM_ROSTER_FEED_URL.includes('YOUR_GITHUB_USERNAME') || CM_ROSTER_FEED_URL.includes('YOUR_REPOSITORY')) return;
+  if (CM_ROSTER_REFRESH_RUNNING || !CM_ROSTER_FEED_URL) return;
   CM_ROSTER_REFRESH_RUNNING = true;
   try {
     const response = await fetch(CM_ROSTER_FEED_URL + (CM_ROSTER_FEED_URL.includes('?') ? '&' : '?') + 'cacheBust=' + Date.now(), { cache: 'no-store' });
@@ -4939,12 +4963,11 @@ async function cmRefreshProfessionalRosters() {
     const feed = await response.json();
     if (feed.updatedAt && feed.updatedAt !== CM_ROSTER_LAST_UPDATED) cmApplyRosterFeed(feed);
   } catch (error) {
-    console.warn('[Counter Manager] Roster feed not available; keeping built-in rosters.', error);
+    console.warn('[Counter Manager] Roster feed not available; keeping last verified snapshot.', error);
   } finally {
     CM_ROSTER_REFRESH_RUNNING = false;
   }
 }
-// Immediate check on launch, then poll so an open game picks up the midnight update.
 cmRefreshProfessionalRosters();
 setInterval(cmRefreshProfessionalRosters, CM_ROSTER_POLL_MS);
 
@@ -8361,12 +8384,21 @@ function pushInbox(icon, text) {
     let ROSTER_SNAP = null, transfersFor = null;
     function snapRosters() {
       if (ROSTER_SNAP) return;
-      ROSTER_SNAP = { teams: {}, fa: JSON.stringify(freeAgents) };
-      teamsDatabase.forEach(t => { ROSTER_SNAP.teams[t.id] = JSON.stringify(t.players); });
+      ROSTER_SNAP = { teams: {}, benches: {}, coaches: {}, fa: JSON.stringify(freeAgents) };
+      teamsDatabase.forEach(t => {
+        ROSTER_SNAP.teams[t.id] = JSON.stringify(t.players || []);
+        ROSTER_SNAP.benches[t.id] = JSON.stringify(t.bench || []);
+        ROSTER_SNAP.coaches[t.id] = JSON.stringify(t.coach || null);
+      });
     }
     function restoreRosters() {
       if (!ROSTER_SNAP) return;
-      teamsDatabase.forEach(t => { t.players = JSON.parse(ROSTER_SNAP.teams[t.id]); });
+      teamsDatabase.forEach(t => {
+        t.players = JSON.parse(ROSTER_SNAP.teams[t.id] || '[]');
+        if (ROSTER_SNAP.benches) t.bench = JSON.parse(ROSTER_SNAP.benches[t.id] || '[]');
+        if (ROSTER_SNAP.coaches) t.coach = JSON.parse(ROSTER_SNAP.coaches[t.id] || 'null');
+        t.substitute = (t.bench && t.bench[0]) || null;
+      });
       freeAgents.length = 0;
       JSON.parse(ROSTER_SNAP.fa).forEach(p => freeAgents.push(p));
       transfersFor = null;
@@ -9743,7 +9775,10 @@ async function playerTerminate(src, idx) {
           '<div style="font-weight:600;color:#e6edf3;">' + (countryFlags[pCountry(p)] || '') + ' ' + escHtml(p.nick) + ' <span style="color:#3B9AE1;font-size:13px;">' + r + '</span> ' + potHtml(p) + (busy[p.nick] ? ' <span style="font-size:11px;color:#f0c14b;">⏳</span>' : '') + listBadge + '</div>' +
           '<div style="font-size:12px;color:#8b9bb4;">' + escHtml(p.role || '') + ' · ' + ageStr(p.age) + ' · ' + escHtml(p.realName || '—') + '</div></div>' +
           '<div class="mo"><span style="color:' + mm[1] + ';">● ' + mm[0] + '</span><div style="color:#5a6a7e;font-size:11px;">›</div></div></div>';
-      }).join('') + benchHtml();
+      }).join('') +
+      Array.from({ length: Math.max(0, 5 - c.players.length) }, () =>
+        '<div class="rs-pl" style="opacity:.45;cursor:default;"><div style="color:#8b9bb4;font-size:13px;">Пустое место в основном составе · подпишите игрока</div></div>'
+      ).join('') + benchHtml();
     }
 
     // ----- карточка игрока -----
