@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T20:40:45Z",
+  "updatedAt": "2026-12-15T20:41:04Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -2818,6 +2818,663 @@
       },
       "rosterSource": "HLTV",
       "rosterCheckedAt": "2026-12-15"
+    },
+    "navi": {
+      "players": [
+        {
+          "nick": "w0nderful",
+          "realName": "Ihor Zhdanov",
+          "role": "AWPer"
+        },
+        {
+          "nick": "makazze",
+          "realName": "Drin Shaqiri",
+          "role": "entry"
+        },
+        {
+          "nick": "Aleksib",
+          "realName": "Aleksi Virolainen",
+          "role": "entry"
+        },
+        {
+          "nick": "iM",
+          "realName": "Mihai Ivan",
+          "role": "entry"
+        },
+        {
+          "nick": "b1t",
+          "realName": "Valeriy Vakhovskiy",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "B1ad3",
+        "realName": "Andrey Gorodenskiy"
+      }
+    },
+    "mongolz": {
+      "players": [
+        {
+          "nick": "910",
+          "realName": "Usukhbayar Banzragch",
+          "role": "AWPer"
+        },
+        {
+          "nick": "cobrazera",
+          "realName": "Anarbileg Uuganbayar",
+          "role": "rifler"
+        },
+        {
+          "nick": "Techno",
+          "realName": "Sodbayar Munkhbold",
+          "role": "rifler"
+        },
+        {
+          "nick": "nin9",
+          "realName": "Yesuntumur Gantulga",
+          "role": "support"
+        },
+        {
+          "nick": "bLitz",
+          "realName": "Garidmagnai Byambasuren",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "maaRaa",
+        "realName": "Erdenedalai Bayanbat"
+      }
+    },
+    "nip": {
+      "players": [
+        {
+          "nick": "stavn",
+          "realName": "Martin Lund",
+          "role": "AWPer"
+        },
+        {
+          "nick": "Krimbo",
+          "realName": "Karim Moussa",
+          "role": "rifler"
+        },
+        {
+          "nick": "xKacpersky",
+          "realName": "Kacper Gabara",
+          "role": "rifler"
+        },
+        {
+          "nick": "sjuush",
+          "realName": "Rasmus Beck",
+          "role": "rifler"
+        },
+        {
+          "nick": "adamb",
+          "realName": "Adam Ångström",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "Xizt",
+        "realName": "Richard Landström"
+      }
+    },
+    "lynnvision": {
+      "players": [
+        {
+          "nick": "z4KR",
+          "realName": "Sike Zhang",
+          "role": "AWPer"
+        },
+        {
+          "nick": "Westmelon",
+          "realName": "Zhe Niu",
+          "role": "entry"
+        },
+        {
+          "nick": "Starry",
+          "realName": "Lizhi Ye",
+          "role": "entry"
+        },
+        {
+          "nick": "C4LLM3SU3",
+          "realName": "Qihao Su",
+          "role": "rifler"
+        },
+        {
+          "nick": "EmiliaQAQ",
+          "realName": "Junjie Tang",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "GUM",
+        "realName": "Yifei Dai"
+      }
+    },
+    "eternalfire": {
+      "players": [
+        {
+          "nick": "regali",
+          "realName": "Iulian Harjău",
+          "role": "AWPer"
+        },
+        {
+          "nick": "jottAAA",
+          "realName": "Samet Köklü",
+          "role": "entry"
+        },
+        {
+          "nick": "Kvem",
+          "realName": "Vladyslav Korol",
+          "role": "rifler"
+        },
+        {
+          "nick": "soulfly",
+          "realName": "Caner Kesici",
+          "role": "rifler"
+        },
+        {
+          "nick": "MisteM",
+          "realName": "Gareth Ries",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "Fabre",
+        "realName": "Sezgin Kalaycı"
+      }
+    },
+    "itb": {
+      "players": []
+    },
+    "iberiansoul": {
+      "players": [],
+      "coach": {
+        "nick": "djL",
+        "realName": "Daniel Narancic"
+      }
+    },
+    "chinggis": {
+      "players": [
+        {
+          "nick": "cool4st",
+          "realName": "Sodbileg Batbaatar",
+          "role": "AWPer"
+        },
+        {
+          "nick": "fury5k",
+          "realName": "Davaasuren Ganbaatar",
+          "role": "entry"
+        },
+        {
+          "nick": "sk0R",
+          "realName": "Tengis Batjargal",
+          "role": "entry"
+        },
+        {
+          "nick": "ROUX",
+          "realName": "Undrakhbayar Zolbayar",
+          "role": "entry"
+        },
+        {
+          "nick": "tikuak",
+          "realName": "Zolbayar Chimedtseren",
+          "role": "rifler"
+        }
+      ],
+      "coach": {
+        "nick": "Redka",
+        "realName": "Munkh-ochir Myagmarsuren"
+      }
+    },
+    "passionua": {
+      "players": []
+    },
+    "zerotenacity": {
+      "players": []
+    },
+    "100thieves": {
+      "players": [
+        {
+          "nick": "device",
+          "realName": "Nicolai Reedtz",
+          "role": "AWPer"
+        },
+        {
+          "nick": "poiii",
+          "realName": "Alex Nyholm Sundgren",
+          "role": "entry"
+        },
+        {
+          "nick": "rain",
+          "realName": "Håvard Nygaard",
+          "role": "entry"
+        },
+        {
+          "nick": "Gizmy",
+          "realName": "Jack von Spreckelsen",
+          "role": "support"
+        },
+        {
+          "nick": "sirah",
+          "realName": "William Kjærsgaard",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "gla1ve",
+        "realName": "Lukas Rossander"
+      }
+    },
+    "nucleartigeres": {
+      "players": [
+        {
+          "nick": "tronic",
+          "realName": "Kamil Shakhov",
+          "role": "entry"
+        },
+        {
+          "nick": "ayuki",
+          "realName": "Egor Ershov",
+          "role": "entry"
+        },
+        {
+          "nick": "flouzer",
+          "realName": "Ilya Selifonov",
+          "role": "entry"
+        },
+        {
+          "nick": "Djon8",
+          "realName": "Evgeny Mudrenov",
+          "role": "rifler"
+        },
+        {
+          "nick": "senka",
+          "realName": "Arseniy Kozlovsky",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "RAiLWAY",
+        "realName": "Artem Gradovich"
+      }
+    },
+    "blackphoenix": {
+      "players": [
+        {
+          "nick": "MRcreed",
+          "realName": "Valeriy Khrustalev",
+          "role": "entry"
+        },
+        {
+          "nick": "karnez",
+          "realName": "Ernest Kazakov",
+          "role": "entry"
+        },
+        {
+          "nick": "Salazar",
+          "realName": "Kirill Rautskiy",
+          "role": "rifler"
+        },
+        {
+          "nick": "topo",
+          "realName": "Evgenii Lopatin",
+          "role": "rifler"
+        },
+        {
+          "nick": "4X1s",
+          "realName": "Daniils Jaciks",
+          "role": "rifler"
+        }
+      ]
+    },
+    "basementboys": {
+      "players": [
+        {
+          "nick": "Tr0ublE",
+          "realName": "Egor Bulavin",
+          "role": "AWPer"
+        },
+        {
+          "nick": "maggent",
+          "realName": "Denis Kapinus",
+          "role": "entry"
+        },
+        {
+          "nick": "OWNER",
+          "realName": "Mykhailo Lymar",
+          "role": "entry"
+        },
+        {
+          "nick": "kAlash",
+          "realName": "Altair Askarov",
+          "role": "rifler"
+        },
+        {
+          "nick": "neaLaN",
+          "realName": "Sanzhar Iskhakov",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "ImNotOk",
+        "realName": "Oleksandr Kernytskyi"
+      }
+    },
+    "lazercats": {
+      "players": [
+        {
+          "nick": "Magic",
+          "realName": "Maksym Melnychuk",
+          "role": "AWPer"
+        },
+        {
+          "nick": "Kiy0o",
+          "realName": "Serhii Savitskyi",
+          "role": "entry"
+        },
+        {
+          "nick": "nikitea",
+          "realName": "Nikita Chakhovskiy",
+          "role": "entry"
+        },
+        {
+          "nick": "n0rths",
+          "realName": "Rostyslav Zhyvun",
+          "role": "rifler"
+        },
+        {
+          "nick": "tripex17",
+          "realName": "Denys Haponov",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "monarrrh",
+        "realName": "Dmytro Shakh"
+      }
+    },
+    "alterego": {
+      "players": []
+    },
+    "withoutaroof": {
+      "players": [
+        {
+          "nick": "oSee",
+          "realName": "Josh Ohm",
+          "role": "AWPer"
+        },
+        {
+          "nick": "Brehze",
+          "realName": "Vincent Cayonte",
+          "role": "rifler"
+        },
+        {
+          "nick": "autimatic",
+          "realName": "Timothy Ta",
+          "role": "rifler"
+        },
+        {
+          "nick": "Stewie2K",
+          "realName": "Jake Yip",
+          "role": "rifler"
+        },
+        {
+          "nick": "FaNg",
+          "realName": "Justin Coakley",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "steel",
+        "realName": "Joshua Nissan"
+      }
+    },
+    "exinox": {
+      "players": [
+        {
+          "nick": "El1an",
+          "realName": "Aleksei Gusev",
+          "role": "AWPer"
+        },
+        {
+          "nick": "finW",
+          "realName": "Aleksandr Potapov",
+          "role": "entry"
+        },
+        {
+          "nick": "k0s",
+          "realName": "Matvey Abramov",
+          "role": "entry"
+        },
+        {
+          "nick": "gooddeph",
+          "realName": "Arseniy Ponomarev",
+          "role": "rifler"
+        },
+        {
+          "nick": "m1QUSE",
+          "realName": "Denis Karpovich",
+          "role": "rifler"
+        }
+      ]
+    },
+    "bountyhunters": {
+      "players": []
+    },
+    "betm": {
+      "players": []
+    },
+    "thehuns": {
+      "players": [
+        {
+          "nick": "bexyz",
+          "realName": "Davaajargal Bayarjargal",
+          "role": "entry"
+        },
+        {
+          "nick": "controlez",
+          "realName": "Unudelger Baasanjargal",
+          "role": "entry"
+        },
+        {
+          "nick": "Cozen",
+          "realName": "Enkhjavkhlan Tuvshin",
+          "role": "rifler"
+        },
+        {
+          "nick": "DarkMeister",
+          "realName": "Dugarsuren Ireedui",
+          "role": "rifler"
+        },
+        {
+          "nick": "Bart4k",
+          "realName": "Baatarkhuu Batbold",
+          "role": "rifler"
+        }
+      ],
+      "coach": {
+        "nick": "Carnage",
+        "realName": "Badral Purevkhuu"
+      }
+    },
+    "exrustec": {
+      "players": [
+        {
+          "nick": "youka",
+          "realName": "Anatoliy Aprosimov",
+          "role": "AWPer"
+        },
+        {
+          "nick": "Brilliance",
+          "realName": "Alexander Vysotsky",
+          "role": "entry"
+        },
+        {
+          "nick": "bl1x1",
+          "realName": "David Stepanyants",
+          "role": "entry"
+        },
+        {
+          "nick": "jakekeS",
+          "realName": "Ilya Sukhoparov",
+          "role": "rifler"
+        },
+        {
+          "nick": "yiksrezo",
+          "realName": "Vladimir Mitrofanov",
+          "role": "rifler"
+        }
+      ]
+    },
+    "justplayers": {
+      "players": []
+    },
+    "exence": {
+      "players": [
+        {
+          "nick": "millert",
+          "realName": "Aleksi Lehtopuu",
+          "role": "AWPer"
+        },
+        {
+          "nick": "HENU",
+          "realName": "Henri Ylilehto",
+          "role": "entry"
+        },
+        {
+          "nick": "joeski",
+          "realName": "Joe Holmes",
+          "role": "entry"
+        },
+        {
+          "nick": "Schwarz",
+          "realName": "Giorgi Gakhokidze",
+          "role": "rifler"
+        },
+        {
+          "nick": "teme",
+          "realName": "Teemu Korva",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "allu",
+        "realName": "Aleksi Jalli"
+      }
+    },
+    "runeeaters": {
+      "players": [
+        {
+          "nick": "noni",
+          "realName": "Nursultan Nyshanbek",
+          "role": "AWPer"
+        },
+        {
+          "nick": "nota",
+          "realName": "Emil Moskvitin",
+          "role": "entry"
+        },
+        {
+          "nick": "tasman",
+          "realName": "Alisher Marat",
+          "role": "rifler"
+        },
+        {
+          "nick": "dukefissura",
+          "realName": "Suleımen Orazaly",
+          "role": "rifler"
+        },
+        {
+          "nick": "demente",
+          "realName": "Danial Ismailov",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "sorrow",
+        "realName": "Zhandarbek Mamyrbek"
+      }
+    },
+    "turmadopagode": {
+      "players": [
+        {
+          "nick": "naitte",
+          "realName": "João Maia",
+          "role": "entry"
+        },
+        {
+          "nick": "pesadelo",
+          "realName": "Matheus Panisset",
+          "role": "entry"
+        },
+        {
+          "nick": "matios",
+          "realName": "João Guedes",
+          "role": "rifler"
+        },
+        {
+          "nick": "Tuurtle",
+          "realName": "Matheus Anhaia",
+          "role": "rifler"
+        },
+        {
+          "nick": "WOOD7",
+          "realName": "Adriano Cerato",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "Xamp",
+        "realName": "Willian Caldas"
+      }
+    },
+    "rareatom": {
+      "players": [
+        {
+          "nick": "kaze",
+          "realName": "Andrew Khong",
+          "role": "rifler"
+        },
+        {
+          "nick": "Summer",
+          "realName": "YuLun Cai",
+          "role": "support"
+        }
+      ],
+      "coach": {
+        "nick": "Marek",
+        "realName": "Tzu-Chi Huang"
+      }
+    },
+    "balkanoutlaws": {
+      "players": [
+        {
+          "nick": "waZz",
+          "realName": "Andrei Corneliu Lipoșteanu",
+          "role": "entry"
+        },
+        {
+          "nick": "bitu",
+          "realName": "Gabriel Amariei",
+          "role": "rifler"
+        },
+        {
+          "nick": "Ciocardau",
+          "realName": "Daniel-Cătălin Purice",
+          "role": "rifler"
+        },
+        {
+          "nick": "d1maje",
+          "realName": "Tudor Aparaschivei",
+          "role": "rifler"
+        },
+        {
+          "nick": "starplajerz",
+          "realName": "Gyorfy Gabriel",
+          "role": "rifler"
+        }
+      ]
     }
   }
 }
