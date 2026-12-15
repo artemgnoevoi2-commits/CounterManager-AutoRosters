@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T20:42:37Z",
+  "updatedAt": "2026-12-15T20:44:08Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -3463,6 +3463,200 @@
           "role": "rifler"
         }
       ]
+    },
+    "amkal": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "itb": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "iberiansoul": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "passionua": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "fluxo": {
+      "players": [],
+      "bench": [
+        {
+          "nick": "Lucaozy",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "exit",
+          "realName": "—",
+          "role": "IGL"
+        },
+        {
+          "nick": "Juve",
+          "realName": "—",
+          "role": "Coach"
+        },
+        {
+          "nick": "dav1deuS",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "zerotenacity": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "eclot": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "color": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "upgrade": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "alterego": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "bountyhunters": {
+      "players": [],
+      "bench": [
+        {
+          "nick": "KAISER",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "zock",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "pepe",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "urban0",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "cybershoke": {
+      "players": [],
+      "coach": {
+        "nick": "mzng",
+        "realName": "Aleksandr Belkin"
+      },
+      "bench": [
+        {
+          "nick": "bl1x1",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "alpha",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "Mokuj1n",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "betm": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "justplayers": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "sparta": {
+      "players": [],
+      "bench": [],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
+    },
+    "virtuspro": {
+      "players": [
+        {
+          "nick": "tO0RO",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "b1st",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "mir",
+          "realName": "—",
+          "role": "AWPer"
+        },
+        {
+          "nick": "AquaRS",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "Patsi",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "bench": [
+        {
+          "nick": "F0R3VER",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "coach": {
+        "nick": "ProbLeM",
+        "realName": "Dmitriy Martinov"
+      },
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     }
   }
 }
