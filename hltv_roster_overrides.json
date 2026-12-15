@@ -307,6 +307,165 @@
         "nick": "peku",
         "realName": "Petteri Jaakkola"
       }
+    },
+    "virtuspro": {
+      "players": [
+        {
+          "nick": "tO0RO",
+          "role": "Rifler"
+        },
+        {
+          "nick": "b1st",
+          "role": "Rifler"
+        },
+        {
+          "nick": "mir",
+          "role": "AWPer"
+        },
+        {
+          "nick": "AquaRS",
+          "role": "Rifler"
+        },
+        {
+          "nick": "Patsi",
+          "role": "Rifler"
+        }
+      ],
+      "bench": [
+        {
+          "nick": "F0R3VER",
+          "role": "Rifler"
+        }
+      ],
+      "coach": {
+        "nick": "ProbLeM",
+        "realName": "Dmitriy Martinov"
+      }
+    },
+    "fluxo": {
+      "players": [],
+      "bench": [
+        {
+          "nick": "Lucaozy",
+          "role": "Rifler"
+        },
+        {
+          "nick": "exit",
+          "role": "IGL"
+        },
+        {
+          "nick": "Juve",
+          "role": "Coach"
+        },
+        {
+          "nick": "dav1deuS",
+          "role": "Rifler"
+        }
+      ],
+      "coach": null
+    },
+    "bountyhunters": {
+      "players": [],
+      "bench": [
+        {
+          "nick": "KAISER",
+          "role": "Rifler"
+        },
+        {
+          "nick": "zock",
+          "role": "Rifler"
+        },
+        {
+          "nick": "pepe",
+          "role": "Rifler"
+        },
+        {
+          "nick": "urban0",
+          "role": "Rifler"
+        }
+      ],
+      "coach": null
+    },
+    "cybershoke": {
+      "players": [],
+      "bench": [
+        {
+          "nick": "bl1x1",
+          "role": "Rifler"
+        },
+        {
+          "nick": "alpha",
+          "role": "Rifler"
+        },
+        {
+          "nick": "Mokuj1n",
+          "role": "Rifler"
+        }
+      ],
+      "coach": {
+        "nick": "mzng",
+        "realName": "Aleksandr Belkin"
+      }
+    },
+    "upgrade": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "color": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "sparta": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "betm": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "alterego": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "passionua": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "justplayers": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "itb": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "zerotenacity": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "iberiansoul": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "amkal": {
+      "players": [],
+      "bench": [],
+      "coach": null
+    },
+    "eclot": {
+      "players": [],
+      "bench": [],
+      "coach": null
     }
   }
 }
