@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T20:41:04Z",
+  "updatedAt": "2026-12-15T20:42:17Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -2694,21 +2694,6 @@
         }
       ]
     },
-    "ecstatic": {
-      "players": []
-    },
-    "forze": {
-      "players": []
-    },
-    "amkal": {
-      "players": []
-    },
-    "betera": {
-      "players": []
-    },
-    "fluxo": {
-      "players": []
-    },
     "sashi": {
       "players": [
         {
@@ -2727,9 +2712,6 @@
         "realName": "Nicolai Petersen"
       }
     },
-    "eclot": {
-      "players": []
-    },
     "brute": {
       "players": [
         {
@@ -2743,22 +2725,6 @@
           "role": "support"
         }
       ]
-    },
-    "sportsbetexpert": {
-      "players": []
-    },
-    "color": {
-      "players": []
-    },
-    "upgrade": {
-      "players": []
-    },
-    "cybershoke": {
-      "players": [],
-      "coach": {
-        "nick": "mzng",
-        "realName": "Aleksandr Belkin"
-      }
     },
     "depo": {
       "players": [
@@ -2778,9 +2744,6 @@
           "role": "rifler"
         }
       ]
-    },
-    "sparta": {
-      "players": []
     },
     "innercircle": {
       "players": [
@@ -2984,16 +2947,6 @@
         "realName": "Sezgin Kalaycı"
       }
     },
-    "itb": {
-      "players": []
-    },
-    "iberiansoul": {
-      "players": [],
-      "coach": {
-        "nick": "djL",
-        "realName": "Daniel Narancic"
-      }
-    },
     "chinggis": {
       "players": [
         {
@@ -3026,12 +2979,6 @@
         "nick": "Redka",
         "realName": "Munkh-ochir Myagmarsuren"
       }
-    },
-    "passionua": {
-      "players": []
-    },
-    "zerotenacity": {
-      "players": []
     },
     "100thieves": {
       "players": [
@@ -3194,9 +3141,6 @@
         "realName": "Dmytro Shakh"
       }
     },
-    "alterego": {
-      "players": []
-    },
     "withoutaroof": {
       "players": [
         {
@@ -3259,12 +3203,6 @@
         }
       ]
     },
-    "bountyhunters": {
-      "players": []
-    },
-    "betm": {
-      "players": []
-    },
     "thehuns": {
       "players": [
         {
@@ -3326,9 +3264,6 @@
           "role": "rifler"
         }
       ]
-    },
-    "justplayers": {
-      "players": []
     },
     "exence": {
       "players": [
