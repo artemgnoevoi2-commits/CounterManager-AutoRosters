@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEAM_IDS_FILE = ROOT / "team_ids.json"
 TEAM_MAP_FILE = ROOT / "team_map.json"
 OUTPUT_FILE = ROOT / "rosters.json"
+HLTV_OVERRIDES_FILE = ROOT / "hltv_roster_overrides.json"
 API_URL = "https://api.citoapi.com/api/v1/cs2/teams"
 BATCH_SIZE = 50
 TIMEOUT_SECONDS = 40
@@ -67,6 +68,65 @@ def player_row(row: dict) -> dict:
     }
 
 
+def apply_hltv_overrides(teams: dict, overrides: dict) -> int:
+    """Apply manually verified HLTV active/bench status snapshots over the API feed."""
+    if not isinstance(overrides, dict) or not isinstance(overrides.get("teams"), dict):
+        return 0
+
+    applied = 0
+    for team_id, override in overrides["teams"].items():
+        if not isinstance(override, dict):
+            continue
+        old = teams.get(team_id, {})
+        if not isinstance(old, dict):
+            old = {}
+
+        old_pool = (old.get("players") or []) + (old.get("bench") or [])
+        by_nick = {
+            str(p.get("nick") or "").casefold(): p
+            for p in old_pool if isinstance(p, dict) and p.get("nick")
+        }
+
+        def convert(rows):
+            result = []
+            for item in rows:
+                if isinstance(item, str):
+                    nick, supplied = item.strip(), {}
+                elif isinstance(item, dict):
+                    nick = str(item.get("nick") or "").strip()
+                    supplied = item
+                else:
+                    continue
+                if not nick:
+                    continue
+                previous = by_nick.get(nick.casefold(), {})
+                result.append({
+                    "nick": nick,
+                    "realName": str(supplied.get("realName") or previous.get("realName") or "—"),
+                    "role": str(supplied.get("role") or previous.get("role") or "Rifler"),
+                })
+            return result
+
+        if "players" in override:
+            old["players"] = convert(override.get("players") or [])
+        if "bench" in override:
+            old["bench"] = convert(override.get("bench") or [])
+        if "coach" in override:
+            coach = override.get("coach")
+            if isinstance(coach, dict) and coach.get("nick"):
+                old["coach"] = {
+                    "nick": str(coach["nick"]),
+                    "realName": str(coach.get("realName") or "—"),
+                }
+            else:
+                old.pop("coach", None)
+        old["rosterSource"] = "HLTV"
+        old["rosterCheckedAt"] = str(overrides.get("checkedAt") or "")
+        teams[team_id] = old
+        applied += 1
+    return applied
+
+
 def main() -> int:
     # Cito documents this public, read-only demo key (50 GET requests/day).
     # The 126-team batch below uses about 13 billed requests per run.
@@ -79,6 +139,7 @@ def main() -> int:
         team_ids = read_json(TEAM_IDS_FILE)
         team_map = read_json(TEAM_MAP_FILE)
         old_feed = read_json(OUTPUT_FILE) if OUTPUT_FILE.exists() else {}
+        hltv_overrides = read_json(HLTV_OVERRIDES_FILE) if HLTV_OVERRIDES_FILE.exists() else {}
     except (OSError, json.JSONDecodeError) as exc:
         print(f"ОШИБКА чтения JSON-файла: {exc}", file=sys.stderr)
         return 1
@@ -186,10 +247,12 @@ def main() -> int:
         print("ОШИБКА: ни одного пригодного состава; rosters.json не изменён.", file=sys.stderr)
         return 1
 
+    hltv_applied = apply_hltv_overrides(updated_teams, hltv_overrides)
     output = {
         "schemaVersion": 1,
         "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-        "source": "Cito API",
+        "source": "Cito API + HLTV verified roster statuses",
+        "hltvCheckedAt": str(hltv_overrides.get("checkedAt") or ""),
         "teams": updated_teams,
     }
 
@@ -201,6 +264,7 @@ def main() -> int:
 
     print(f"Готово: обновлено команд в этом запуске: {fetched}.")
     print(f"Всего сохранено пригодных составов: {len(updated_teams)}.")
+    print(f"Применено проверенных HLTV-снимков: {hltv_applied}.")
     print(f"Оценка запросов API: {api_calls}.")
     if skipped:
         print(f"Пропущено команд: {len(skipped)}.")
