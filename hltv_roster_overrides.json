@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-12-15",
+  "source": "HLTV team profiles and HLTV transfer feed",
+  "teams": {
+    "falcons": {
+      "players": [
+        {"nick": "NiKo", "role": "IGL"},
+        {"nick": "TeSeS", "role": "Rifler"},
+        {"nick": "m0NESY", "role": "AWPer"}
+      ],
+      "bench": [
+        {"nick": "kyousuke", "role": "Rifler"},
+        {"nick": "karrigan", "role": "IGL"}
+      ],
+      "coach": {"nick": "zonic", "realName": "Danny Sørensen"}
+    },
+    "alliance": {
+      "players": [],
+      "bench": [
+        {"nick": "avid", "role": "Rifler"},
+        {"nick": "twist", "role": "Rifler"},
+        {"nick": "upE", "role": "Rifler"},
+        {"nick": "eraa", "role": "AWPer"},
+        {"nick": "bobeksde", "role": "Rifler"}
+      ],
+      "coach": null
+    },
+    "9z": {
+      "players": [
+        {"nick": "max", "role": "IGL"},
+        {"nick": "HUASOPEEK", "role": "Rifler"},
+        {"nick": "luchov", "role": "Rifler"},
+        {"nick": "dgt", "role": "Rifler"}
+      ],
+      "bench": [
+        {"nick": "meyern", "role": "Rifler"}
+      ],
+      "coach": {"nick": "BIT", "realName": "Bruno Fukuda Lima"}
+    },
+    "legacy": {
+      "players": [
+        {"nick": "arT", "role": "IGL"},
+        {"nick": "dumau", "role": "Rifler"},
+        {"nick": "latto", "role": "Rifler"},
+        {"nick": "try", "role": "AWPer"},
+        {"nick": "ksloks", "role": "Rifler"}
+      ],
+      "bench": [
+        {"nick": "n1ssim", "role": "Rifler"},
+        {"nick": "RiVAS", "role": "Rifler"}
+      ],
+      "coach": {"nick": "adrrr", "realName": "Alan Riveros"}
+    },
+    "astralis": {
+      "players": [
+        {"nick": "Staehr", "role": "Rifler"},
+        {"nick": "phzy", "role": "AWPer"},
+        {"nick": "ryu", "role": "Rifler"},
+        {"nick": "siuhy", "role": "IGL"}
+      ],
+      "bench": [
+        {"nick": "HooXi", "role": "IGL"}
+      ],
+      "coach": {"nick": "NEO", "realName": "Filip Kubski"}
+    },
+    "innercircle": {
+      "players": [
+        {"nick": "Dawy", "role": "Rifler"},
+        {"nick": "cptkurtka023", "role": "Rifler"},
+        {"nick": "zeRRoFIX", "role": "Rifler"},
+        {"nick": "headtr1ck", "role": "AWPer"}
+      ],
+      "bench": [
+        {"nick": "onic", "role": "Rifler"}
+      ],
+      "coach": {"nick": "jR", "realName": "Dmytro Chervak"}
+    }
+  }
+}
