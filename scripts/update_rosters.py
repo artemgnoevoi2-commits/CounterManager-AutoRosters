@@ -148,14 +148,17 @@ def main() -> int:
         print("ОШИБКА: неверный формат team_ids.json или team_map.json.", file=sys.stderr)
         return 1
 
-    game_ids = []
+    team_specs = []
+    seen_game_ids = set()
     for item in team_ids:
         if isinstance(item, dict):
             game_id = str(item.get("gameId") or "").strip()
-            if game_id and game_id in team_map and game_id not in game_ids:
-                game_ids.append(game_id)
+            api_id = str(item.get("apiId") or game_id).strip()
+            if game_id and api_id and game_id in team_map and game_id not in seen_game_ids:
+                team_specs.append((game_id, api_id))
+                seen_game_ids.add(game_id)
 
-    if not game_ids:
+    if not team_specs:
         print("ОШИБКА: не найдено ни одной команды для обновления.", file=sys.stderr)
         return 1
 
@@ -168,16 +171,17 @@ def main() -> int:
     skipped = []
     api_calls = 0
 
-    for start in range(0, len(game_ids), BATCH_SIZE):
-        batch = game_ids[start:start + BATCH_SIZE]
+    for start in range(0, len(team_specs), BATCH_SIZE):
+        batch_specs = team_specs[start:start + BATCH_SIZE]
+        batch_api_ids = [api_id for _, api_id in batch_specs]
         try:
-            payload = api_get_team_batch(batch, api_key)
+            payload = api_get_team_batch(batch_api_ids, api_key)
         except RuntimeError as exc:
             print(f"ОШИБКА пакета {start // BATCH_SIZE + 1}: {exc}", file=sys.stderr)
             return 1
 
         api_calls += int((payload.get("meta") or {}).get("batch", {}).get(
-            "billedRequests", (len(batch) + 9) // 10
+            "billedRequests", (len(batch_api_ids) + 9) // 10
         ))
         rows = payload["data"]
         by_slug = {
@@ -186,8 +190,8 @@ def main() -> int:
             if isinstance(row, dict) and row.get("slug")
         }
 
-        for game_id in batch:
-            team = by_slug.get(game_id.lower())
+        for game_id, api_id in batch_specs:
+            team = by_slug.get(api_id.lower()) or by_slug.get(game_id.lower())
             if not team:
                 skipped.append(f"{game_id}: slug не найден в Cito API")
                 continue
