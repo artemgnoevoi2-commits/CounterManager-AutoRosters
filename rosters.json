@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T20:39:34Z",
+  "updatedAt": "2026-12-15T20:39:50Z",
   "source": "Cito API + HLTV verified roster statuses",
-  "hltvCheckedAt": "",
+  "hltvCheckedAt": "2026-12-15",
   "teams": {
     "furia": {
       "players": [
@@ -106,35 +106,39 @@
     "falcons": {
       "players": [
         {
-          "nick": "m0NESY",
-          "realName": "Ilya Osipov",
-          "role": "AWPer"
-        },
-        {
-          "nick": "kyousuke",
-          "realName": "Maksim Lukin",
-          "role": "entry"
-        },
-        {
-          "nick": "karrigan",
-          "realName": "Finn Andersen",
-          "role": "entry"
+          "nick": "NiKo",
+          "realName": "Nikola Kovač",
+          "role": "IGL"
         },
         {
           "nick": "TeSeS",
           "realName": "René Madsen",
-          "role": "rifler"
+          "role": "Rifler"
         },
         {
-          "nick": "NiKo",
-          "realName": "Nikola Kovač",
-          "role": "support"
+          "nick": "m0NESY",
+          "realName": "Ilya Osipov",
+          "role": "AWPer"
         }
       ],
       "coach": {
         "nick": "zonic",
         "realName": "Danny Sørensen"
-      }
+      },
+      "bench": [
+        {
+          "nick": "kyousuke",
+          "realName": "Maksim Lukin",
+          "role": "Rifler"
+        },
+        {
+          "nick": "karrigan",
+          "realName": "Finn Andersen",
+          "role": "IGL"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "mouz": {
       "players": [
@@ -172,35 +176,49 @@
     "legacy": {
       "players": [
         {
+          "nick": "arT",
+          "realName": "Andrei Piovezan",
+          "role": "IGL"
+        },
+        {
+          "nick": "dumau",
+          "realName": "Eduardo Wolkmer",
+          "role": "Rifler"
+        },
+        {
+          "nick": "latto",
+          "realName": "Bruno Rebelatto",
+          "role": "Rifler"
+        },
+        {
           "nick": "try",
           "realName": "Santino Rigal",
           "role": "AWPer"
         },
         {
-          "nick": "arT",
-          "realName": "Andrei Piovezan",
-          "role": "entry"
-        },
-        {
-          "nick": "dumau",
-          "realName": "Eduardo Wolkmer",
-          "role": "entry"
-        },
-        {
           "nick": "ksloks",
           "realName": "Italo Meinberg",
-          "role": "rifler"
-        },
-        {
-          "nick": "latto",
-          "realName": "Bruno Rebelatto",
-          "role": "support"
+          "role": "Rifler"
         }
       ],
       "coach": {
         "nick": "adrrr",
         "realName": "Alan Riveros"
-      }
+      },
+      "bench": [
+        {
+          "nick": "n1ssim",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "RiVAS",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "g2": {
       "players": [
@@ -403,35 +421,39 @@
     "astralis": {
       "players": [
         {
+          "nick": "Staehr",
+          "realName": "Victor Staehr",
+          "role": "Rifler"
+        },
+        {
           "nick": "phzy",
           "realName": "Love Smidebrant",
           "role": "AWPer"
         },
         {
-          "nick": "siuhy",
-          "realName": "Kamil Szkaradek",
-          "role": "entry"
-        },
-        {
-          "nick": "Staehr",
-          "realName": "Victor Staehr",
-          "role": "entry"
-        },
-        {
-          "nick": "Anlelele",
-          "realName": "Anton Huynh",
-          "role": "rifler"
-        },
-        {
           "nick": "ryu",
           "realName": "Gytis Glušauskas",
-          "role": "support"
+          "role": "Rifler"
+        },
+        {
+          "nick": "siuhy",
+          "realName": "Kamil Szkaradek",
+          "role": "IGL"
         }
       ],
       "coach": {
         "nick": "NEO",
         "realName": "Filip Kubski"
-      }
+      },
+      "bench": [
+        {
+          "nick": "HooXi",
+          "realName": "—",
+          "role": "IGL"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "parivision": {
       "players": [
@@ -601,35 +623,39 @@
     "9z": {
       "players": [
         {
-          "nick": "history",
-          "realName": "Allan Lawrenz",
-          "role": "AWPer"
-        },
-        {
-          "nick": "dgt",
-          "realName": "Franco Garcia",
-          "role": "entry"
-        },
-        {
-          "nick": "luchov",
-          "realName": "Luciano Herrera",
-          "role": "entry"
+          "nick": "max",
+          "realName": "Maximiliano Gonzalez",
+          "role": "IGL"
         },
         {
           "nick": "HUASOPEEK",
           "realName": "Matias Ibañez Hernandez",
-          "role": "entry"
+          "role": "Rifler"
         },
         {
-          "nick": "max",
-          "realName": "Maximiliano Gonzalez",
-          "role": "entry"
+          "nick": "luchov",
+          "realName": "Luciano Herrera",
+          "role": "Rifler"
+        },
+        {
+          "nick": "dgt",
+          "realName": "Franco Garcia",
+          "role": "Rifler"
         }
       ],
       "coach": {
         "nick": "BIT",
         "realName": "Bruno Fukuda Lima"
-      }
+      },
+      "bench": [
+        {
+          "nick": "meyern",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "gamerlegion": {
       "players": [
@@ -797,7 +823,23 @@
       }
     },
     "alliance": {
-      "players": [
+      "players": [],
+      "bench": [
+        {
+          "nick": "avid",
+          "realName": "Arvid Åberg",
+          "role": "Rifler"
+        },
+        {
+          "nick": "twist",
+          "realName": "Simon Eliasson",
+          "role": "Rifler"
+        },
+        {
+          "nick": "upE",
+          "realName": "Markus Johansson",
+          "role": "Rifler"
+        },
         {
           "nick": "eraa",
           "realName": "Sean Knutsson",
@@ -806,24 +848,11 @@
         {
           "nick": "bobeksde",
           "realName": "Jonatan Persson",
-          "role": "entry"
-        },
-        {
-          "nick": "twist",
-          "realName": "Simon Eliasson",
-          "role": "entry"
-        },
-        {
-          "nick": "avid",
-          "realName": "Arvid Åberg",
-          "role": "entry"
-        },
-        {
-          "nick": "upE",
-          "realName": "Markus Johansson",
-          "role": "rifler"
+          "role": "Rifler"
         }
-      ]
+      ],
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     },
     "9ine": {
       "players": [
@@ -2752,6 +2781,43 @@
     },
     "sparta": {
       "players": []
+    },
+    "innercircle": {
+      "players": [
+        {
+          "nick": "Dawy",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "cptkurtka023",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "zeRRoFIX",
+          "realName": "—",
+          "role": "Rifler"
+        },
+        {
+          "nick": "headtr1ck",
+          "realName": "—",
+          "role": "AWPer"
+        }
+      ],
+      "bench": [
+        {
+          "nick": "onic",
+          "realName": "—",
+          "role": "Rifler"
+        }
+      ],
+      "coach": {
+        "nick": "jR",
+        "realName": "Dmytro Chervak"
+      },
+      "rosterSource": "HLTV",
+      "rosterCheckedAt": "2026-12-15"
     }
   }
 }
