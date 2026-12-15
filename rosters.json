@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T21:57:10Z",
-  "source": "Cito API",
+  "updatedAt": "2026-12-15T20:39:34Z",
+  "source": "Cito API + HLTV verified roster statuses",
+  "hltvCheckedAt": "",
   "teams": {
     "furia": {
       "players": [
