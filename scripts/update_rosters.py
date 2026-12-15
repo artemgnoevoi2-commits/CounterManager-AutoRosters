@@ -164,8 +164,13 @@ def main() -> int:
 
     # Keep the previous good data if an individual team is temporarily unavailable.
     updated_teams = {}
+    override_ids = set((hltv_overrides.get("teams") or {}).keys()) if isinstance(hltv_overrides, dict) else set()
     if isinstance(old_feed, dict) and isinstance(old_feed.get("teams"), dict):
-        updated_teams.update(old_feed["teams"])
+        for old_id, old_row in old_feed["teams"].items():
+            # Empty API rows are not proof of an empty HLTV lineup. Keep only explicit HLTV zero-player overrides.
+            if isinstance(old_row, dict) and not old_row.get("players") and old_id not in override_ids:
+                continue
+            updated_teams[old_id] = old_row
 
     fetched = 0
     skipped = []
@@ -221,6 +226,9 @@ def main() -> int:
                 if str(p.get("role") or "").strip().lower() != "coach"
             ]
             players = [p for p in players if p["nick"]]
+            if not players and game_id not in override_ids:
+                skipped.append(f"{game_id}: пустой roster в Cito API, оставлен предыдущий состав")
+                continue
             coaches = [
                 player_row(p) for p in active_rows
                 if str(p.get("role") or "").strip().lower() == "coach"
