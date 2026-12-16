@@ -1664,7 +1664,7 @@
           { nick: "mezii", realName: "Уильям Мерриман", role: "Rifler" }
         ],
         coach: { nick: "XTQZZZ", realName: "Реми Куоньям" },
-        substitute: { nick: "jL", realName: "Юстинас Лекавичюс" }
+        substitute: null
       },
       {
         id: "spirit",
@@ -1696,7 +1696,7 @@
           { nick: "kyousuke", realName: "Максим Лукин", role: "Rifler" }
         ],
         coach: { nick: "zonic", realName: "Дэнни Соренсен" },
-        substitute: { nick: "NucleonZ", realName: "—" }
+        substitute: null
       },
       {
         id: "mouz",
@@ -1728,7 +1728,7 @@
           { nick: "ksloks", realName: "—", role: "Rifler" }
         ],
         coach: { nick: "adrrr", realName: "—" },
-        substitute: { nick: "n1ssim", realName: "Габриэль Перейра" }
+        substitute: null
       },
       {
         id: "g2",
@@ -1744,7 +1744,7 @@
           { nick: "r1nkle", realName: "Артём Мороз", role: "Rifler" }
         ],
         coach: { nick: "sAw", realName: "Виктор Родригез" },
-        substitute: { nick: "tAk", realName: "—" }
+        substitute: null
       },
       {
         id: "fut",
@@ -1760,7 +1760,7 @@
           { nick: "SunPayus", realName: "Альваро Гарсия", role: "Rifler" }
         ],
         coach: { nick: "coolio", realName: "—" },
-        substitute: { nick: "cmtry", realName: "—" }
+        substitute: null
       },
       {
         id: "aurora",
@@ -1792,7 +1792,7 @@
           { nick: "makazze", realName: "Дрин Шакири", role: "Rifler" }
         ],
         coach: { nick: "B1ad3", realName: "Андрей Городенский" },
-        substitute: { nick: "FAZERY", realName: "—" }
+        substitute: null
       },
       {
         id: "betboom",
@@ -1858,7 +1858,7 @@
           { nick: "BELCHONOKK", realName: "Андрей Бельчонок", role: "Rifler" }
         ],
         coach: { nick: "groove", realName: "—" },
-        substitute: { nick: "xeedo", realName: "Никита Макаров" }
+        substitute: null
       },
       {
         id: "astralis",
@@ -1874,7 +1874,7 @@
           { nick: "Anlelele", realName: "Андерс Ларсен", role: "Rifler" }
         ],
         coach: { nick: "NEO", realName: "—" },
-        substitute: { nick: "jabbi", realName: "Якоб Нюгор" }
+        substitute: null
       },
       {
         id: "nip",
@@ -1906,7 +1906,7 @@
           { nick: "zweih", realName: "—", role: "Rifler" }
         ],
         coach: { nick: "dastan", realName: "Дастан Акбергенов" },
-        substitute: { nick: "slaxejezzz", realName: "—" }
+        substitute: null
       },
       {
         id: "heroic",
@@ -2099,7 +2099,7 @@
           { nick: "JBa", realName: "—", role: "Rifler" }
         ],
         coach: { nick: "dephh", realName: "—" },
-        substitute: { nick: "Munstur", realName: "—" }
+        substitute: null
       },
       {
         id: "eternalfire",
@@ -2115,7 +2115,7 @@
           { nick: "regali", realName: "—", role: "Rifler" }
         ],
         coach: { nick: "Fabre", realName: "—" },
-        substitute: { nick: "Hydro2K", realName: "—" }
+        substitute: null
       },
       {
         id: "forze",
@@ -4914,7 +4914,7 @@ function cmApplyRosterFeedToDatabase(feed) {
 
     team.players = players;
     team.bench = bench;
-    team.substitute = bench[0] || null;
+    team.substitute = null;
     team._rosterSet = true;
     TEAM_ROSTERS[id] = {
       p: players.map(p => ({ n: p.nick, r: p.realName || '—', role: p.role || 'Rifler' })),
@@ -8405,7 +8405,7 @@ function pushInbox(icon, text) {
         t.players = JSON.parse((snapshot.teams && snapshot.teams[t.id]) || '[]');
         t.bench = JSON.parse((snapshot.benches && snapshot.benches[t.id]) || '[]');
         t.coach = JSON.parse((snapshot.coaches && snapshot.coaches[t.id]) || 'null');
-        t.substitute = (t.bench && t.bench[0]) || null;
+        t.substitute = null;
       });
       freeAgents.length = 0;
       JSON.parse(snapshot.fa || '[]').forEach(p => freeAgents.push(p));
