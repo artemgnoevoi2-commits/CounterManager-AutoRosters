@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T20:44:08Z",
+  "updatedAt": "2026-12-16T21:33:14Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -2398,6 +2398,11 @@
           "role": "entry"
         },
         {
+          "nick": "Krad",
+          "realName": "Vladislav Kravchenko",
+          "role": "rifler"
+        },
+        {
           "nick": "Boye",
           "realName": "Jonas Boye Østergaard",
           "role": "rifler"
@@ -2405,11 +2410,6 @@
         {
           "nick": "cej0t",
           "realName": "Jan Dyl",
-          "role": "rifler"
-        },
-        {
-          "nick": "Krad",
-          "realName": "Vladislav Kravchenko",
           "role": "rifler"
         }
       ],
