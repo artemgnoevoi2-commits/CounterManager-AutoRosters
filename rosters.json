@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T21:33:14Z",
+  "updatedAt": "2026-12-17T21:32:57Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -197,7 +197,7 @@
         },
         {
           "nick": "ksloks",
-          "realName": "Italo Meinberg",
+          "realName": "—",
           "role": "Rifler"
         }
       ],
@@ -1196,11 +1196,6 @@
           "nick": "sinnopsyy",
           "realName": "Dionis Budeci",
           "role": "entry"
-        },
-        {
-          "nick": "0SAMAS",
-          "realName": "Osama Orabi",
-          "role": "rifler"
         },
         {
           "nick": "Bibu",
@@ -3206,11 +3201,6 @@
           "nick": "Stewie2K",
           "realName": "Jake Yip",
           "role": "rifler"
-        },
-        {
-          "nick": "FaNg",
-          "realName": "Justin Coakley",
-          "role": "support"
         }
       ],
       "coach": {
