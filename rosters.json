@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T21:32:57Z",
+  "updatedAt": "2026-12-18T21:29:09Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -1089,13 +1089,13 @@
           "role": "AWPer"
         },
         {
-          "nick": "rdnzao",
-          "realName": "Daniel Monteiro",
+          "nick": "gafolo",
+          "realName": "Victor Andrade",
           "role": "entry"
         },
         {
-          "nick": "gafolo",
-          "realName": "Victor Andrade",
+          "nick": "rdnzao",
+          "realName": "Daniel Monteiro",
           "role": "entry"
         },
         {
@@ -1907,11 +1907,6 @@
           "role": "entry"
         },
         {
-          "nick": "rate",
-          "realName": "Tengis Boldbaatar",
-          "role": "rifler"
-        },
-        {
           "nick": "ariucle",
           "realName": "Ariunjargal Yadam",
           "role": "rifler"
@@ -2194,11 +2189,6 @@
           "role": "AWPer"
         },
         {
-          "nick": "ragga",
-          "realName": "Cosmin Teodorescu",
-          "role": "AWPer"
-        },
-        {
           "nick": "mhN1",
           "realName": "Mihnea Gheață",
           "role": "rifler"
@@ -2206,6 +2196,11 @@
         {
           "nick": "zewts",
           "realName": "Gabriel-Cosmin Letcanu",
+          "role": "rifler"
+        },
+        {
+          "nick": "1NSERT2",
+          "realName": "Dominik Gerencsér",
           "role": "rifler"
         },
         {
