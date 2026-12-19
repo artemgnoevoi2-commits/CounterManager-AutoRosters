@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T21:29:09Z",
+  "updatedAt": "2026-12-19T21:25:49Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -860,11 +860,6 @@
           "nick": "flayy",
           "realName": "Alan Krupa",
           "role": "AWPer"
-        },
-        {
-          "nick": "raalz",
-          "realName": "Rasmus Steensborg",
-          "role": "entry"
         },
         {
           "nick": "b1elany",
