@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T21:25:49Z",
+  "updatedAt": "2026-12-20T21:42:40Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -862,6 +862,16 @@
           "role": "AWPer"
         },
         {
+          "nick": "Beccie",
+          "realName": "Lukas Bauder Balcells",
+          "role": "entry"
+        },
+        {
+          "nick": "raalz",
+          "realName": "Rasmus Steensborg",
+          "role": "entry"
+        },
+        {
           "nick": "b1elany",
           "realName": "Maciej Biliński",
           "role": "rifler"
@@ -870,11 +880,6 @@
           "nick": "kraghen",
           "realName": "Tobias Kragh Jensen",
           "role": "rifler"
-        },
-        {
-          "nick": "Br4tkO",
-          "realName": "Viktor Kondratets",
-          "role": "support"
         }
       ],
       "coach": {
@@ -2024,11 +2029,6 @@
           "role": "entry"
         },
         {
-          "nick": "ScrunK",
-          "realName": "Robin Röpke",
-          "role": "entry"
-        },
-        {
           "nick": "volt",
           "realName": "Sebastian Maloș",
           "role": "entry"
@@ -2038,11 +2038,7 @@
           "realName": "Can Ali",
           "role": "rifler"
         }
-      ],
-      "coach": {
-        "nick": "Tionix",
-        "realName": "Samy von Gehlen"
-      }
+      ]
     },
     "quazar": {
       "players": [
@@ -2702,7 +2698,7 @@
         },
         {
           "nick": "Zyphon",
-          "realName": "Rasmus Nordfoss",
+          "realName": "—",
           "role": "Rifler"
         },
         {
@@ -2712,7 +2708,7 @@
         },
         {
           "nick": "acoR",
-          "realName": "Frederik Gyldstrand",
+          "realName": "—",
           "role": "AWPer"
         }
       ],
