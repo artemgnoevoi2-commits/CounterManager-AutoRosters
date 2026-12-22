@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T21:34:48Z",
+  "updatedAt": "2026-12-22T21:29:31Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -422,7 +422,7 @@
       "players": [
         {
           "nick": "Staehr",
-          "realName": "Victor Staehr",
+          "realName": "—",
           "role": "Rifler"
         },
         {
@@ -629,7 +629,7 @@
         },
         {
           "nick": "HUASOPEEK",
-          "realName": "Matias Ibañez Hernandez",
+          "realName": "—",
           "role": "Rifler"
         },
         {
