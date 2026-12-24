@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T21:32:07Z",
+  "updatedAt": "2026-12-24T21:30:24Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -774,13 +774,13 @@
           "role": "rifler"
         },
         {
-          "nick": "fEAR",
-          "realName": "Rodion Smyk",
+          "nick": "jackasmo",
+          "realName": "Nikita Skyba",
           "role": "support"
         },
         {
-          "nick": "jackasmo",
-          "realName": "Nikita Skyba",
+          "nick": "fEAR",
+          "realName": "Rodion Smyk",
           "role": "support"
         }
       ],
@@ -2431,6 +2431,11 @@
     "genone": {
       "players": [
         {
+          "nick": "Chucky",
+          "realName": "Jordan Molnar",
+          "role": "AWPer"
+        },
+        {
           "nick": "Brooxsy",
           "realName": "Hugo Di Bono",
           "role": "entry"
@@ -2441,21 +2446,20 @@
           "role": "entry"
         },
         {
-          "nick": "Keoz",
-          "realName": "Nicolas Dgus",
-          "role": "entry"
-        },
-        {
-          "nick": "SIXER",
-          "realName": "Christophe Xia",
-          "role": "rifler"
+          "nick": "Ex3rcice",
+          "realName": "Pierre Bulinge",
+          "role": "support"
         },
         {
           "nick": "Djoko",
           "realName": "Thomas Pavoni",
           "role": "support"
         }
-      ]
+      ],
+      "coach": {
+        "nick": "JACKZ",
+        "realName": "Audric Jug"
+      }
     },
     "butterfly": {
       "players": [
