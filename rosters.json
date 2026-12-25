@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T21:30:24Z",
+  "updatedAt": "2026-12-25T21:31:42Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -774,13 +774,13 @@
           "role": "rifler"
         },
         {
-          "nick": "jackasmo",
-          "realName": "Nikita Skyba",
+          "nick": "fEAR",
+          "realName": "Rodion Smyk",
           "role": "support"
         },
         {
-          "nick": "fEAR",
-          "realName": "Rodion Smyk",
+          "nick": "jackasmo",
+          "realName": "Nikita Skyba",
           "role": "support"
         }
       ],
