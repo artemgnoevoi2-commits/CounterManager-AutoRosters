@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T21:31:42Z",
+  "updatedAt": "2026-12-26T21:28:08Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -1907,6 +1907,11 @@
           "role": "entry"
         },
         {
+          "nick": "Aapestt",
+          "realName": "Munkhnaran Zorigtbaatar",
+          "role": "rifler"
+        },
+        {
           "nick": "ariucle",
           "realName": "Ariunjargal Yadam",
           "role": "rifler"
@@ -2474,6 +2479,11 @@
           "role": "entry"
         },
         {
+          "nick": "TRAVIS",
+          "realName": "Aleksandr Timkiv",
+          "role": "rifler"
+        },
+        {
           "nick": "Forester",
           "realName": "Igor Bezotecheskiy",
           "role": "rifler"
@@ -2482,11 +2492,6 @@
           "nick": "ayano",
           "realName": "Ruslan Gutu",
           "role": "rifler"
-        },
-        {
-          "nick": "k1ssly",
-          "realName": "Dmitry Gostev",
-          "role": "support"
         }
       ],
       "coach": {
