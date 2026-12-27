@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T21:28:08Z",
+  "updatedAt": "2026-12-27T21:28:31Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -93,9 +93,9 @@
           "role": "rifler"
         },
         {
-          "nick": "zont1x",
-          "realName": "Myroslav Plakhotia",
-          "role": "support"
+          "nick": "syph0",
+          "realName": "Daniel Ageyev",
+          "role": "rifler"
         }
       ],
       "coach": {
@@ -368,11 +368,6 @@
           "nick": "KaiR0N-",
           "realName": "Aleksandr Anashkin",
           "role": "entry"
-        },
-        {
-          "nick": "syph0",
-          "realName": "Daniel Ageyev",
-          "role": "rifler"
         },
         {
           "nick": "Xant3r",
