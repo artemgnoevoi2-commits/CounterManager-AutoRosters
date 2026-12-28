@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T21:28:31Z",
+  "updatedAt": "2026-12-28T21:33:19Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -1372,13 +1372,13 @@
           "role": "AWPer"
         },
         {
-          "nick": "Lucky",
-          "realName": "Lucas Chastang",
+          "nick": "misutaaa",
+          "realName": "Kévin Rabier",
           "role": "entry"
         },
         {
-          "nick": "misutaaa",
-          "realName": "Kévin Rabier",
+          "nick": "Lucky",
+          "realName": "Lucas Chastang",
           "role": "entry"
         },
         {
@@ -1887,11 +1887,6 @@
     "5star": {
       "players": [
         {
-          "nick": "hoolig4n",
-          "realName": "Dulguun Batsaikhan",
-          "role": "AWPer"
-        },
-        {
           "nick": "NEUZ",
           "realName": "Uuganbayar Nyam-Otgon",
           "role": "entry"
@@ -1910,6 +1905,11 @@
           "nick": "ariucle",
           "realName": "Ariunjargal Yadam",
           "role": "rifler"
+        },
+        {
+          "nick": "AccuracyTG",
+          "realName": "Otgonlhagva Batjargal",
+          "role": "support"
         }
       ],
       "coach": {
@@ -1925,6 +1925,11 @@
           "role": "AWPer"
         },
         {
+          "nick": "rate",
+          "realName": "Tengis Boldbaatar",
+          "role": "rifler"
+        },
+        {
           "nick": "xerolte",
           "realName": "Munkhtogtokh Enkhbat",
           "role": "rifler"
@@ -1937,11 +1942,6 @@
         {
           "nick": "erkaSt",
           "realName": "Erdenetsogt Gantulga",
-          "role": "support"
-        },
-        {
-          "nick": "AccuracyTG",
-          "realName": "Otgonlhagva Batjargal",
           "role": "support"
         }
       ],
@@ -2022,11 +2022,6 @@
           "nick": "sl3nd",
           "realName": "Henrich Hevesi",
           "role": "AWPer"
-        },
-        {
-          "nick": "Blytz",
-          "realName": "Raul Gligor",
-          "role": "entry"
         },
         {
           "nick": "volt",
