@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T21:35:12Z",
+  "updatedAt": "2026-12-31T21:30:43Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -537,11 +537,6 @@
           "nick": "venomzera",
           "realName": "Carlos Eduardo",
           "role": "entry"
-        },
-        {
-          "nick": "insani",
-          "realName": "Felipe Yuji",
-          "role": "entry"
         }
       ],
       "coach": {
@@ -660,11 +655,6 @@
           "role": "AWPer"
         },
         {
-          "nick": "REZ",
-          "realName": "Fredrik Sterner",
-          "role": "entry"
-        },
-        {
           "nick": "shalfey",
           "realName": "Aleksandr Marenov",
           "role": "rifler"
@@ -703,13 +693,13 @@
           "role": "entry"
         },
         {
-          "nick": "blameF",
-          "realName": "Benjamin Bremer",
+          "nick": "faveN",
+          "realName": "Josef Baumann",
           "role": "rifler"
         },
         {
-          "nick": "faveN",
-          "realName": "Josef Baumann",
+          "nick": "blameF",
+          "realName": "Benjamin Bremer",
           "role": "rifler"
         }
       ],
@@ -1150,18 +1140,8 @@
           "role": "AWPer"
         },
         {
-          "nick": "chelo",
-          "realName": "Marcelo Cespedes",
-          "role": "entry"
-        },
-        {
           "nick": "decenty",
           "realName": "Lucas Bacelar",
-          "role": "rifler"
-        },
-        {
-          "nick": "noway",
-          "realName": "Kaiky Santos",
           "role": "rifler"
         },
         {
@@ -1495,11 +1475,6 @@
     "tyloo": {
       "players": [
         {
-          "nick": "Jee",
-          "realName": "Dongkai Ji",
-          "role": "AWPer"
-        },
-        {
           "nick": "L1haNg",
           "realName": "Yihang Li",
           "role": "entry"
@@ -1518,6 +1493,11 @@
           "nick": "Mercury",
           "realName": "Jingxiang Wang",
           "role": "rifler"
+        },
+        {
+          "nick": "z4KR",
+          "realName": "Sike Zhang",
+          "role": "AWPer"
         }
       ],
       "coach": {
@@ -1656,9 +1636,9 @@
     "pain": {
       "players": [
         {
-          "nick": "saffee",
-          "realName": "Rafael Costa",
-          "role": "AWPer"
+          "nick": "n1ssim",
+          "realName": "Vinicius Pereira",
+          "role": "rifler"
         },
         {
           "nick": "gtw",
@@ -2175,6 +2155,11 @@
           "role": "AWPer"
         },
         {
+          "nick": "ERSIN",
+          "realName": "Ersin Chiriac",
+          "role": "rifler"
+        },
+        {
           "nick": "mhN1",
           "realName": "Mihnea Gheață",
           "role": "rifler"
@@ -2187,11 +2172,6 @@
         {
           "nick": "1NSERT2",
           "realName": "Dominik Gerencsér",
-          "role": "rifler"
-        },
-        {
-          "nick": "ERSIN",
-          "realName": "Ersin Chiriac",
           "role": "rifler"
         }
       ],
@@ -2235,11 +2215,6 @@
     },
     "shinden": {
       "players": [
-        {
-          "nick": "ivz",
-          "realName": "Ivan Quintana",
-          "role": "AWPer"
-        },
         {
           "nick": "guty",
           "realName": "Lautaro Gomez",
@@ -2907,11 +2882,6 @@
     },
     "lynnvision": {
       "players": [
-        {
-          "nick": "z4KR",
-          "realName": "Sike Zhang",
-          "role": "AWPer"
-        },
         {
           "nick": "Westmelon",
           "realName": "Zhe Niu",
