@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T21:30:43Z",
+  "updatedAt": "2027-01-01T21:29:52Z",
   "source": "Cito API + HLTV verified roster statuses",
   "hltvCheckedAt": "2026-12-15",
   "teams": {
@@ -547,11 +547,6 @@
     "faze": {
       "players": [
         {
-          "nick": "JBOEN",
-          "realName": "Jason Boe Nielsen",
-          "role": "AWPer"
-        },
-        {
           "nick": "Twistzz",
           "realName": "Russel Van Dulken",
           "role": "entry"
@@ -852,6 +847,11 @@
           "role": "entry"
         },
         {
+          "nick": "Zyphon",
+          "realName": "Rasmus Nordfoss",
+          "role": "entry"
+        },
+        {
           "nick": "raalz",
           "realName": "Rasmus Steensborg",
           "role": "entry"
@@ -859,11 +859,6 @@
         {
           "nick": "b1elany",
           "realName": "Maciej Biliński",
-          "role": "rifler"
-        },
-        {
-          "nick": "kraghen",
-          "realName": "Tobias Kragh Jensen",
           "role": "rifler"
         }
       ],
@@ -1206,11 +1201,7 @@
           "realName": "Ethan Serrano",
           "role": "support"
         }
-      ],
-      "coach": {
-        "nick": "splawik",
-        "realName": "Łukasz Jahns"
-      }
+      ]
     },
     "magic": {
       "players": [
@@ -1565,11 +1556,7 @@
           "realName": "Matias Kivistö",
           "role": "support"
         }
-      ],
-      "coach": {
-        "nick": "JTR",
-        "realName": "Ricardo Júnior"
-      }
+      ]
     },
     "betclic": {
       "players": [
@@ -1687,11 +1674,6 @@
           "nick": "KEi",
           "realName": "Kamil Pietkun",
           "role": "rifler"
-        },
-        {
-          "nick": "Kylar",
-          "realName": "Kacper Walukiewicz",
-          "role": "support"
         }
       ],
       "coach": {
@@ -1855,7 +1837,7 @@
         },
         {
           "nick": "Polbandana",
-          "realName": "Zahar Siledchyk",
+          "realName": "Zakhar Siledchyk",
           "role": "support"
         }
       ],
